@@ -1172,3 +1172,10 @@ textarea.input { padding: 12px 14px; min-height: 110px; resize: vertical; }
 }
 /* The trip page's bottom bar already has WhatsApp, so the floating copy would only cover content */
 @media (max-width: 67.49em) { .bottombar-on .fab__wa { display: none; } }
+
+/* WhatsApp green: the floating button, and the trip page's bottom bar button that replaces it on phones */
+.fab__wa { background: linear-gradient(145deg, #1FAE54, #128C43); color: var(--white); box-shadow: 0 8px 26px rgba(18, 140, 67, .5) !important; }
+.fab__wa::before { border-color: #25D366; }
+.fab__wa:hover { box-shadow: 0 10px 34px rgba(37, 211, 102, .75) !important; }
+.bottombar .btn { background: #0F7F41; border-color: transparent; color: var(--white); box-shadow: 0 6px 20px rgba(18, 140, 67, .4); }
+.bottombar .btn:hover { background: #0C6B36; border-color: transparent; color: var(--white); }
