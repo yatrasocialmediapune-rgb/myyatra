@@ -4,6 +4,8 @@
     "short": "EN"
   },
   "a11y": {
+    "pauseTrips": "Pause moving trips",
+    "playTrips": "Play moving trips",
     "skip": "Skip to content",
     "home": "{brand} — home",
     "mainNav": "Main",

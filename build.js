@@ -89,8 +89,8 @@ const get = (obj, key) => key.split('.').reduce((o, k) => (o == null ? undefined
 function minifyCss(css) {
   const keep = [];
   const out = css
-    .replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\([^)]*\))/g, (m) => `\u0000${keep.push(m) - 1}\u0000`)
-    .replace(/\/\*[\s\S]*?\*\//g, '')
+    // Comments and strings are matched in one pass, so an apostrophe in a comment can't start a "string".
+    .replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\([^)]*\)/g, (m) => m.startsWith('/*') ? '' : `\u0000${keep.push(m) - 1}\u0000`)
     .replace(/\s+/g, ' ')
     .replace(/\s*([{};,>~])\s*/g, '$1')
     .replace(/:\s+/g, ':')
@@ -343,7 +343,10 @@ function build() {
   // Static folders
   fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { recursive: true });
   const cssOut = path.join(DIST, 'assets', 'css', 'main.css');
-  fs.writeFileSync(cssOut, minifyCss(read(cssOut)));
+  const cssSrc = read(cssOut), cssMin = minifyCss(cssSrc);
+  const rules = (t) => (t.replace(/\/\*[\s\S]*?\*\//g, '').match(/{/g) || []).length;
+  if (rules(cssMin) !== rules(cssSrc)) throw new Error('CSS minifier dropped rules from main.css');
+  fs.writeFileSync(cssOut, cssMin);
   if (fs.existsSync(path.join(ROOT, 'images'))) fs.cpSync(path.join(ROOT, 'images'), path.join(DIST, 'images'), { recursive: true });
   if (fs.existsSync(path.join(ROOT, 'admin'))) fs.cpSync(path.join(ROOT, 'admin'), path.join(DIST, 'admin'), { recursive: true });
 

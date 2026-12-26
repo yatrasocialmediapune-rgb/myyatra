@@ -1139,3 +1139,36 @@ textarea.input { padding: 12px 14px; min-height: 110px; resize: vertical; }
 .pass__barcode { height: 30px; opacity: .75; }
 :lang(mr) .pass__label, :lang(hi) .pass__label { text-transform: none; font-size: .88rem; }
 :lang(mr) .pass__trip, :lang(hi) .pass__trip { line-height: 1.35; }
+
+/* ---------- Featured journeys: one row gliding right → left (main.js moves it).
+   Without JS or with reduced motion it stays the normal swipe row / grid. ---------- */
+.glide-tools { display: flex; align-items: center; gap: 18px; }
+.glide-toggle { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--navy-100, #ccd6e0); background: var(--white); color: var(--navy); cursor: pointer; }
+.glide-toggle[hidden] { display: none; }
+.glide-toggle:hover { border-color: var(--orange); }
+.glide-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.glide-toggle__play { display: none; fill: currentColor; }
+.glide-toggle.is-paused .glide-toggle__play { display: block; }
+.glide-toggle.is-paused .glide-toggle__pause { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .rail.rail--glide { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(272px, 84%); overflow-x: auto; scroll-snap-type: none; padding: 8px var(--gutter) 28px; margin-inline: calc(var(--gutter) * -1); }
+  .js .rail--glide [data-reveal] { transform: translateX(140px); }
+  .js .rail--glide [data-reveal].is-in { transform: none; }
+  @media (min-width: 47.5em) { .js .rail.rail--glide { grid-auto-columns: 350px; gap: 26px; } }
+}
+
+/* Very narrow phones (320–350px): long labels shrink or wrap instead of widening the page */
+.bpass__stub { grid-template-columns: minmax(0, 1fr); }
+.planner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.results, .toolbar__right, .toolbar .select { min-width: 0; max-width: 100%; }
+@media (max-width: 22em) {
+  .bpass__stub, .bpass__top { padding-inline: 16px; }
+  .bpass__stub .btn { padding-inline: 14px; white-space: normal; }
+  .stepper { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+  .toolbar__right { width: 100%; }
+  .toolbar .select { flex: 1 1 0; }
+  .bottombar { gap: 10px; }
+  .bottombar .btn { padding-inline: .8em; font-size: .85rem; gap: 6px; }
+}
+/* The trip page's bottom bar already has WhatsApp, so the floating copy would only cover content */
+@media (max-width: 67.49em) { .bottombar-on .fab__wa { display: none; } }

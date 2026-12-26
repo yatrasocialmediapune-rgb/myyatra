@@ -47,9 +47,12 @@
         <p class="eyebrow">{{t.home.featuredEyebrow}}</p>
         <h2 class="h2" id="featured-title">{{{t.home.featuredTitle}}}</h2>
       </div>
-      <a class="link-arrow" href="{{lp}}/tours/">{{viewAll}} <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <div class="glide-tools">
+        <button class="glide-toggle" type="button" data-glide-toggle data-pause="{{t.a11y.pauseTrips}}" data-play="{{t.a11y.playTrips}}" aria-label="{{t.a11y.pauseTrips}}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="glide-toggle__pause" d="M8 5v14M16 5v14"/><path class="glide-toggle__play" d="M8 5l11 7-11 7z"/></svg></button>
+        <a class="link-arrow" href="{{lp}}/tours/">{{viewAll}} <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
-    <div class="rail">{{{featuredCards}}}</div>
+    <div class="rail rail--glide" data-glide>{{{featuredCards}}}</div>
   </div>
 </section>
 

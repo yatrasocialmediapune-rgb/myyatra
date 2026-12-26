@@ -71,6 +71,61 @@
     }
   }
 
+  /* ---------- Featured journeys: row glides right → left while on screen ---------- */
+  var glide = $('[data-glide]');
+  if (glide && !reduceMotion && 'IntersectionObserver' in window) {
+    var cards = Array.prototype.slice.call(glide.children);
+    var glideBtn = $('[data-glide-toggle]');
+    var SPEED = 45; // px per second
+    var period = 0, pos = 0, last = 0, raf = 0, idleUntil = 0;
+    var inView = false, hovered = false, focused = false, touching = false, stopped = false;
+
+    // A second copy of the cards makes the loop seamless. Screen readers and Tab skip it.
+    if (cards.length > 1 && glide.scrollWidth > glide.clientWidth + 4) {
+      cards.forEach(function (c) {
+        var copy = c.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        $$('a, button', copy).forEach(function (a) { a.tabIndex = -1; });
+        glide.appendChild(copy);
+      });
+      if (glideBtn) glideBtn.hidden = false;
+    }
+    var looped = glide.children.length > cards.length;
+    var measure = function () { period = looped ? glide.children[cards.length].offsetLeft - cards[0].offsetLeft : 0; };
+    var frame = function (now) {
+      raf = 0;
+      var dt = Math.min(now - last, 60); last = now;
+      var x = glide.scrollLeft;
+      if (Math.abs(x - pos) > 2) { pos = x; idleUntil = now + 1500; } // visitor swiped or used the wheel
+      if (!(hovered || focused || touching || stopped) && now > idleUntil && period) pos += SPEED * dt / 1000;
+      if (period && !touching && pos >= period) pos -= period;
+      if (Math.abs(pos - x) >= 0.5) glide.scrollLeft = pos;
+      if (inView) raf = requestAnimationFrame(frame);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    new IntersectionObserver(function (entries) {
+      inView = entries[entries.length - 1].isIntersecting;
+      if (!inView) return;
+      $$('[data-reveal]', glide).forEach(function (el) { el.classList.add('is-in'); });
+      if (!raf && looped) { measure(); last = performance.now(); if (!pos) idleUntil = last + 1200; raf = requestAnimationFrame(frame); }
+    }, { threshold: 0.15 }).observe(glide);
+
+    glide.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovered = true; });
+    glide.addEventListener('pointerleave', function () { hovered = false; });
+    glide.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); });
+    glide.addEventListener('focusout', function () { focused = false; });
+    glide.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (t) {
+      glide.addEventListener(t, function () { touching = false; idleUntil = performance.now() + 1500; }, { passive: true });
+    });
+    if (glideBtn) glideBtn.addEventListener('click', function () {
+      stopped = !stopped;
+      glideBtn.classList.toggle('is-paused', stopped);
+      glideBtn.setAttribute('aria-label', glideBtn.getAttribute(stopped ? 'data-play' : 'data-pause'));
+    });
+  }
+
   /* ---------- Animated number counters ---------- */
   var counters = $$('[data-counter]');
   if (counters.length) {
