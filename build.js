@@ -50,7 +50,7 @@ const HOME_STATE = 'MH'; // office location tile (Pune)
 // templates/pages/{lang}/{slug}.html (falls back to the English body).
 const STATIC_PAGES = [
   { slug: 'about' }, { slug: 'contact' }, { slug: 'faq' },
-  { slug: 'privacy-policy', legal: true }, { slug: 'terms', legal: true }, { slug: 'cancellation-refund', legal: true }
+  { slug: 'privacy-policy', legal: true }, { slug: 'terms', legal: true }, { slug: 'cancellation-refund', legal: true, updated: '2026-12-26' }
 ];
 
 // Pages of trips that were removed; old shared links go to the tour list.
@@ -893,7 +893,7 @@ function build() {
       const ctx = Object.assign({}, listingBase, {
         faqHtml,
         aboutImage: img('images/kashmir-pahalgam.svg', t('pages.aboutImageAlt'), { sizes: '(min-width: 1080px) 460px, 90vw' }),
-        updatedDate: new Date(site.policiesUpdated || '2026-10-15').toLocaleDateString(bodyLang.locale, { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' })
+        updatedDate: new Date(pg.updated || site.policiesUpdated || '2026-10-15').toLocaleDateString(bodyLang.locale, { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' })
       });
       const body = render(tpl(path.join(TPL, 'page.html')), Object.assign({}, ctx, {
         name: meta.name, eyebrow: meta.eyebrow, titleHtml: meta.titleHtml, lede: meta.lede,
