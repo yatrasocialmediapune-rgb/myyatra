@@ -1,7 +1,7 @@
 [
   {
     "id": "pkg-girnar-somnath-dwarka-01",
-    "slug": "girnar-somnath-dwarka-darshan-yatra-6n-7d",
+    "slug": "girnar-somnath-dwarka-darshan-yatra",
     "title": "Shri Girnar – Somnath – Dwarka *Darshan* Yatra",
     "state": "Gujarat",
     "cities": [
@@ -14,8 +14,8 @@
       "Pilgrimage",
       "Family"
     ],
-    "nights": 6,
-    "days": 7,
+    "nights": 5,
+    "days": 6,
     "startCity": "Pune",
     "minPeople": 2,
     "mealPlan": "Pure veg meals included",
@@ -29,66 +29,60 @@
       "images/girnar-steps.webp",
       "images/somnath-shore.svg",
       "images/dwarka-temple.svg",
-      "images/girnar-tempo-traveller.webp",
       "images/girnar-yatra-poster.webp"
     ],
-    "shortDescription": "Three of Gujarat's holiest journeys in one trip from Pune: climb Girnar (or ride the ropeway) to Ambaji and Guru Dattatreya, attend the sea-side aarti at Somnath Jyotirlinga and pray at Dwarkadhish and Nageshwar — with hotel stays, pure veg meals and an AC tempo traveller all the way.",
+    "shortDescription": "Girnar, Somnath and Dwarka in one 6-day yatra from Pune: ride the ropeway and climb on to Guru Dattatreya's padukas, bow at the Somnath and Nageshwar Jyotirlingas, and visit Dwarkadhish and Bet Dwarka. AC 3-tier train, stay, pure veg meals and ropeway ticket included.",
     "itinerary": [
       {
         "day": 1,
-        "title": "Pune → Gujarat · The yatra begins",
-        "description": "Evening departure from Pune in an AC tempo traveller after a short prayer for a safe journey. Overnight drive towards Saurashtra, with a dinner stop at a clean highway restaurant."
+        "title": "Pune → Mumbai → Junagadh by train",
+        "description": "Leave Pune for Mumbai in the morning. Board the afternoon train to Junagadh and spend the night on board in AC 3-tier."
       },
       {
         "day": 2,
-        "title": "Arrive Junagadh · Bhavnath aarti",
-        "description": "Reach Junagadh by afternoon and check in. After some rest, visit the Bhavnath Mahadev temple at Girnar Taleti, the foot of the holy mountain, and attend the evening aarti. Early dinner and an early night before the climb. Overnight in Junagadh."
+        "title": "Junagadh → Somnath darshan",
+        "description": "Reach Junagadh in the morning, freshen up and have breakfast before leaving for Somnath. After the Jyotirlinga darshan, visit Bhalka Tirth, Gita Mandir and Triveni Sangam on the way back. Overnight in Junagadh. Those climbing Girnar on foot start the same night."
       },
       {
         "day": 3,
-        "title": "Girnar darshan · Steps or ropeway",
-        "description": "Set out before sunrise. Climb the old stone stairway through the forest, or take the Girnar ropeway up to Ambaji (tickets extra) for sweeping views of the green valleys. Pray at Ambaji Mata and the marble Jain temples; devotees who wish to go higher continue to the Guru Dattatreya shikhar. Come down at your own pace and rest at the hotel. Overnight in Junagadh."
+        "title": "Girnar · Guru Dattatreya darshan",
+        "description": "Take the ropeway early in the morning, then continue up towards Guru Shikhar, with darshan at Amba Mata and Gorakhnath on the way. Visit Kamandalu Kund while returning and come down by ropeway in the afternoon. Leave for Dwarka at night."
       },
       {
         "day": 4,
-        "title": "Junagadh heritage → Somnath",
-        "description": "After breakfast, explore Junagadh's history: the hilltop Uparkot fort with its rock-cut caves and stepwells, the ornate Mahabat Maqbara and the Darbar Hall Museum. Drive about two hours to Somnath for the evening aarti and the light-and-sound show by the sea. Overnight in Somnath."
+        "title": "Bet Dwarka, Nageshwar & Dwarkadhish",
+        "description": "Arrive in Dwarka before dawn. After breakfast, visit Bet Dwarka, the Rukmini temple and Nageshwar Jyotirlinga. Return to Dwarka for darshan at the main Dwarkadhish temple. Dinner and overnight in Dwarka."
       },
       {
         "day": 5,
-        "title": "Somnath darshan → Dwarka",
-        "description": "Early morning darshan at the Somnath Jyotirlinga, then Bhalka Tirth and the Triveni Sangam. Drive along the coast to Dwarka, stopping at Kirti Mandir in Porbandar. Evening aarti at the Dwarkadhish temple and a walk by Gomti Ghat. Overnight in Dwarka."
+        "title": "Dwarka → Mumbai by train",
+        "description": "After breakfast, leave Dwarka for Mumbai. Overnight on the train."
       },
       {
         "day": 6,
-        "title": "Nageshwar, Bet Dwarka & return journey",
-        "description": "Morning darshan at Nageshwar Jyotirlinga, a short ferry from Okha to Bet Dwarka, then Gopi Talav and the Rukmini Devi temple. After an early dinner, begin the overnight drive back towards Pune."
-      },
-      {
-        "day": 7,
-        "title": "Arrive in Pune",
-        "description": "Reach Pune by evening, carrying prasad and blessings from Girnar, Somnath and Dwarka."
+        "title": "Mumbai → Pune · Yatra ends",
+        "description": "Reach Mumbai early in the morning and continue to Pune, arriving at around 9 am."
       }
     ],
     "inclusions": [
-      "AC tempo traveller from Pune and back",
-      "4 nights hotel stay — 2 in Junagadh, 1 in Somnath, 1 in Dwarka (twin/triple sharing)",
-      "Pure veg meals as per itinerary",
-      "Darshan guidance at every temple",
-      "Driver allowance, tolls, parking and fuel",
-      "Drinking water on board"
+      "Train travel in AC 3-tier",
+      "Sightseeing by non-AC bus",
+      "Stay on 2–3 sharing basis",
+      "Breakfast every morning",
+      "Two meals a day, pure veg",
+      "Tea twice a day",
+      "Two bottles of water every day",
+      "Girnar ropeway ticket"
     ],
     "exclusions": [
-      "Girnar ropeway and Bet Dwarka ferry tickets",
-      "Light-and-sound show tickets",
-      "Doli or porter charges on Girnar",
-      "Puja, donation and special darshan charges",
-      "Entry fees at monuments and museums",
-      "Personal expenses, travel insurance and anything not listed under inclusions"
+      "Tea, breakfast, meals and water on the train",
+      "Entry tickets at any place",
+      "Doli or porter charges",
+      "Personal expenses and anything not listed under Included"
     ],
-    "seoTitle": "Girnar Somnath Dwarka Darshan Yatra from Pune 6N/7D | My Yatra",
-    "seoDescription": "6 nights / 7 days pilgrimage from Pune by AC tempo traveller: Girnar climb or ropeway, Somnath Jyotirlinga aarti, Dwarkadhish and Nageshwar darshan, hotel stays and veg meals.",
-    "updatedAt": "2026-10-30",
+    "seoTitle": "Girnar Somnath Dwarka Yatra from Pune 5N/6D | My Yatra",
+    "seoDescription": "6-day Girnar, Somnath and Dwarka yatra from Pune by AC 3-tier train. Ropeway ticket, stay, veg meals, Bet Dwarka and two Jyotirlingas included.",
+    "updatedAt": "2026-12-26",
     "translations": {
       "mr": {
         "title": "श्री गिरनार – सोमनाथ – द्वारका *दर्शन* यात्रा",
@@ -100,55 +94,53 @@
           "द्वारका"
         ],
         "mealPlan": "शुद्ध शाकाहारी जेवण समाविष्ट",
-        "shortDescription": "पुण्याहून एकाच यात्रेत गुजरातमधील तीन पवित्र धामे: गिरनार चढून (किंवा रोपवेने) अंबाजी आणि गुरु दत्तात्रेयांचे दर्शन, समुद्राकाठच्या सोमनाथ ज्योतिर्लिंगाची आरती आणि द्वारकाधीश व नागेश्वरचे दर्शन — हॉटेल मुक्काम, शुद्ध शाकाहारी जेवण आणि संपूर्ण प्रवास AC टेम्पो ट्रॅव्हलरने.",
+        "shortDescription": "पुण्याहून 6 दिवसांत गिरनार, सोमनाथ आणि द्वारका: रोपवेने जाऊन पुढे गुरु दत्तात्रेयांच्या पादुकांचे दर्शन, सोमनाथ व नागेश्वर ही दोन ज्योतिर्लिंगे, द्वारकाधीश आणि बेट द्वारका. 3 टियर AC रेल्वे प्रवास, मुक्काम, शुद्ध शाकाहारी जेवण आणि रोपवे तिकीट समाविष्ट.",
         "itinerary": [
           {
-            "title": "पुणे → गुजरात · यात्रेची सुरुवात",
-            "description": "सुखरूप प्रवासासाठी छोट्या प्रार्थनेनंतर संध्याकाळी AC टेम्पो ट्रॅव्हलरने पुण्याहून प्रस्थान. सौराष्ट्राकडे रात्रभर प्रवास, वाटेत स्वच्छ हायवे रेस्टॉरंटमध्ये रात्रीचे जेवण."
+            "title": "पुणे → मुंबई → जुनागढ, रेल्वेने",
+            "description": "सकाळी पुण्याहून मुंबईला निघू. दुपारच्या रेल्वेने जुनागढकडे प्रवास सुरू. रात्रीचा प्रवास 3 टियर AC डब्यात."
           },
           {
-            "title": "जुनागढ आगमन · भवनाथ आरती",
-            "description": "दुपारपर्यंत जुनागढला पोहोचून हॉटेलमध्ये चेक-इन. विश्रांतीनंतर पवित्र पर्वताच्या पायथ्याशी, गिरनार तळेटी येथील भवनाथ महादेव मंदिराला भेट आणि संध्याकाळची आरती. चढाईपूर्वी लवकर जेवण आणि लवकर विश्रांती. मुक्काम जुनागढ."
+            "title": "जुनागढ → सोमनाथ दर्शन",
+            "description": "सकाळी जुनागढला पोहोचून फ्रेश होऊ आणि नाश्ता करून सोमनाथला जाऊ. ज्योतिर्लिंग दर्शनानंतर परतीच्या वाटेवर भालका तीर्थ, गीता मंदिर आणि त्रिवेणी संगम पाहू. मुक्काम जुनागढ. गिरनार पायी चढणारे भाविक याच रात्री चढाई सुरू करतील."
           },
           {
-            "title": "गिरनार दर्शन · पायऱ्या किंवा रोपवे",
-            "description": "सूर्योदयापूर्वी निघा. जंगलातून जाणाऱ्या प्राचीन दगडी पायऱ्या चढा, किंवा गिरनार रोपवेने अंबाजीपर्यंत जा (तिकीट वेगळे) आणि हिरव्यागार दऱ्यांचे विहंगम दृश्य पाहा. अंबाजी माता आणि संगमरवरी जैन मंदिरांचे दर्शन; ज्यांना आणखी वर जायचे आहे ते गुरु दत्तात्रेय शिखरापर्यंत जाऊ शकतात. आपल्या गतीने खाली उतरा आणि हॉटेलवर विश्रांती. मुक्काम जुनागढ."
+            "title": "गिरनार · गुरु दत्तात्रेय दर्शन",
+            "description": "पहाटे रोपवेने वर जाऊन गुरुशिखराकडे निघू. वाटेत अंबामाता आणि गोरक्षनाथ यांचे दर्शन. परतताना कमंडलू कुंड पाहून दुपारी रोपवेने खाली येऊ. रात्री द्वारकेकडे प्रवास."
           },
           {
-            "title": "जुनागढ वारसा दर्शन → सोमनाथ",
-            "description": "नाश्त्यानंतर जुनागढचा इतिहास पाहा: कोरीव लेणी आणि पायऱ्यांच्या विहिरी असलेला डोंगरावरील उपरकोट किल्ला, नक्षीदार महाबत मकबरा आणि दरबार हॉल संग्रहालय. सुमारे दोन तासांत सोमनाथ — संध्याकाळची आरती आणि समुद्राकाठचा लाइट-अँड-साउंड शो. मुक्काम सोमनाथ."
+            "title": "बेट द्वारका, नागेश्वर आणि द्वारकाधीश",
+            "description": "पहाटे द्वारकेत आगमन. नाश्त्यानंतर बेट द्वारका, रुक्मिणी मंदिर आणि नागेश्वर ज्योतिर्लिंगाचे दर्शन. द्वारकेत परतून मुख्य द्वारकाधीश मंदिरात दर्शन. रात्रीचे जेवण आणि मुक्काम द्वारका."
           },
           {
-            "title": "सोमनाथ दर्शन → द्वारका",
-            "description": "पहाटे सोमनाथ ज्योतिर्लिंगाचे दर्शन, नंतर भालका तीर्थ आणि त्रिवेणी संगम. पोरबंदरच्या कीर्ती मंदिराला थांबत किनारपट्टीने द्वारकेकडे. द्वारकाधीश मंदिरात संध्याकाळची आरती आणि गोमती घाटावर फेरफटका. मुक्काम द्वारका."
+            "title": "द्वारका → मुंबई, रेल्वेने",
+            "description": "नाश्ता करून द्वारकेहून मुंबईकडे परतीचा प्रवास. रात्र रेल्वेत."
           },
           {
-            "title": "नागेश्वर, बेट द्वारका आणि परतीचा प्रवास",
-            "description": "सकाळी नागेश्वर ज्योतिर्लिंगाचे दर्शन, ओखा येथून बोटीने बेट द्वारका, नंतर गोपी तलाव आणि रुक्मिणी देवी मंदिर. लवकर रात्रीचे जेवण करून पुण्याकडे रात्रभराचा परतीचा प्रवास."
-          },
-          {
-            "title": "पुण्यात आगमन",
-            "description": "गिरनार, सोमनाथ आणि द्वारकेचा प्रसाद आणि आशीर्वाद घेऊन संध्याकाळपर्यंत पुण्यात आगमन."
+            "title": "मुंबई → पुणे · यात्रेची सांगता",
+            "description": "पहाटे मुंबईत पोहोचून पुढे पुण्याकडे. सकाळी सुमारे 9 वाजता पुण्यात आगमन."
           }
         ],
         "inclusions": [
-          "पुण्याहून ये-जा AC टेम्पो ट्रॅव्हलर",
-          "4 रात्री हॉटेल मुक्काम — जुनागढ 2, सोमनाथ 1, द्वारका 1 (दोघे/तिघे शेअरिंग)",
-          "प्लॅननुसार शुद्ध शाकाहारी जेवण",
-          "प्रत्येक मंदिरात दर्शनासाठी मार्गदर्शन",
-          "ड्रायव्हर भत्ता, टोल, पार्किंग आणि इंधन",
-          "गाडीत पिण्याचे पाणी"
+          "3 टियर AC रेल्वे प्रवास",
+          "स्थलदर्शनासाठी नॉन-AC बस",
+          "2–3 जणांच्या शेअरिंगमध्ये मुक्काम",
+          "रोज सकाळी नाश्ता",
+          "रोज दोन वेळचे शुद्ध शाकाहारी जेवण",
+          "दिवसातून दोनदा चहा",
+          "रोज पाण्याच्या दोन बाटल्या",
+          "गिरनार रोपवे तिकीट"
         ],
         "exclusions": [
-          "गिरनार रोपवे आणि बेट द्वारका बोटीचे तिकीट",
-          "लाइट-अँड-साउंड शोचे तिकीट",
-          "गिरनारवरील डोली किंवा हमाल शुल्क",
-          "पूजा, देणगी आणि विशेष दर्शन शुल्क",
-          "स्मारके आणि संग्रहालयांचे प्रवेश शुल्क",
-          "वैयक्तिक खर्च, प्रवास विमा आणि समाविष्ट यादीत नसलेले काहीही"
+          "रेल्वेतील चहा, नाश्ता, जेवण आणि पाणी",
+          "कोणत्याही ठिकाणचे प्रवेश तिकीट",
+          "डोली किंवा हमाल शुल्क",
+          "वैयक्तिक खर्च आणि समाविष्ट यादीत नसलेले काहीही"
         ],
-        "seoTitle": "गिरनार सोमनाथ द्वारका दर्शन यात्रा पुण्याहून 6 रात्री/7 दिवस | My Yatra",
-        "seoDescription": "पुण्याहून AC टेम्पो ट्रॅव्हलरने 6 रात्री / 7 दिवसांची तीर्थयात्रा: गिरनार चढाई किंवा रोपवे, सोमनाथ ज्योतिर्लिंग आरती, द्वारकाधीश आणि नागेश्वर दर्शन, हॉटेल मुक्काम आणि शाकाहारी जेवण."
+        "seoTitle": "गिरनार सोमनाथ द्वारका यात्रा पुण्याहून 5 रात्री/6 दिवस | My Yatra",
+        "seoDescription": "पुण्याहून 3 टियर AC रेल्वेने 6 दिवसांची गिरनार, सोमनाथ, द्वारका यात्रा. रोपवे तिकीट, मुक्काम, शाकाहारी जेवण आणि बेट द्वारका दर्शन समाविष्ट.",
+        "fullDescription": "गुजरातच्या सौराष्ट्रात, जुनागढ शहराजवळ गिरनार पर्वत उभा आहे. सुमारे 1,117 मीटर उंचीचा हा या भागातील सर्वात उंच पर्वत आणि दत्त उपासनेच्या अतिशय जुन्या केंद्रांपैकी एक आहे.\n# अनेक नावांचा पर्वत\nजुन्या ग्रंथांत गिरनारचा उल्लेख उज्जयंत आणि रैवतक या नावांनी येतो. सुभद्राहरण याच परिसरात झाले अशी श्रद्धा आहे. दरवर्षी कार्तिक शुद्ध एकादशी ते पौर्णिमा या काळात पायथ्याशी मोठी यात्रा भरते.\n# भाविक इथे का येतात\nदत्त, शाक्त आणि जैन अशा तिन्ही परंपरांसाठी गिरनार पवित्र आहे. अंबामातेचे मंदिर शक्तीपीठ मानले जाते, गोरखशिखर गुरु गोरक्षनाथांच्या तपश्चर्येशी जोडलेले आहे आणि 22 वे जैन तीर्थंकर नेमिनाथ यांचे निर्वाण इथेच झाले. गुरु दत्तात्रेय शिखरावर त्यांच्या स्वयंभू पादुका आहेत.\n# चढाई कशी असते\n- संपूर्ण मार्गावर सुमारे 10,000 पायऱ्या आहेत आणि काही ठिकाणी चढ तीव्र आहे. अंबामातेचे मंदिर साधारण 4,000 पायऱ्यांवर लागते.\n- सुरुवातीचा टप्पा रोपवेने पार होतो. तिथून पुढे गोरक्षनाथ मंदिर आणि दत्त शिखरापर्यंत चालत जावे लागते.\n- डोली मिळते, पण काही भाग स्वतः चालावाच लागतो.\n- टॉर्च सोबत ठेवा आणि पायथ्याशी काठी घ्या. चढताना आणि उतरताना तिचा आधार लागतो.\n- वाटेत मोजकीच दुकाने आहेत. तिथे पाणी, बिस्किटे आणि फळे मिळतात.\n# या ठिकाणी दर्शन घ्याल\n- सोमनाथ ज्योतिर्लिंग, भालका तीर्थ, गीता मंदिर आणि त्रिवेणी संगम\n- भवनाथ मंदिर, अंबामाता, गोरक्षनाथ, गुरु दत्तात्रेय पादुका आणि कमंडलू कुंड\n- द्वारकाधीश मंदिर, बेट द्वारका, रुक्मिणी मंदिर आणि नागेश्वर ज्योतिर्लिंग",
+        "moreInfo": "# निघण्यापूर्वी\n- यात्रेत महिला आणि पुरुष दोघेही सहभागी होऊ शकतात.\n- ओळखपत्र कायम सोबत ठेवा.\n- संपूर्ण यात्रेत फक्त शाकाहारी जेवण दिले जाते.\n- नियमित औषधे पूर्ण प्रवासाला पुरतील एवढी घ्या. जेवणाची वेळ बदलू शकते, म्हणून सुकामेवा किंवा बिस्किटेही जवळ ठेवा.\n- व्हीलचेअरसारख्या सोयी सगळीकडे मिळत नाहीत. ज्येष्ठ आणि दिव्यांग प्रवाशांनी हे लक्षात घेऊन नियोजन करावे.\n- परिस्थितीनुसार कार्यक्रमात बदल होऊ शकतो.\n# बुकिंग आणि पैसे\n- जागा मर्यादित आहेत. आधी बुकिंग करणाऱ्याला आधी जागा मिळेल.\n- प्रत्येक प्रवाशाने बुकिंग फॉर्म भरायचा आहे. तुमची माहिती गोपनीय ठेवली जाईल.\n- बुकिंगसाठी प्रत्येकी ₹5,000 भरावे लागतील. उरलेली रक्कम निघण्याच्या 15 दिवस आधी द्यावी; वेळेत न दिल्यास बुकिंग रद्द होऊ शकते.\n- पैसे रोख, चेक किंवा ऑनलाइन ट्रान्सफरने देता येतील.\n- वैयक्तिक कारणाने बुकिंग रद्द केल्यास ₹5,000 आगाऊ रक्कम परत मिळणार नाही.\n- महामारी, वादळ, पूर, बंद अशा कारणांमुळे यात्रा रद्द झाल्यास आगाऊ रक्कम परत मिळणार नाही, पण ती पुढच्या यात्रेसाठी वापरता येईल.\n- हवामान किंवा स्थानिक परिस्थितीमुळे तारखा बदलू शकतात. तसे असल्यास किमान 5 दिवस आधी कळवू.\n# मुक्काम आणि रेल्वे\n- गरम पाणी, कमोड आणि बेडची सोय असते. लहान गावांत वीज गेल्यास कधीकधी गरम पाण्याची अडचण येऊ शकते.\n- सर्वांना लोअर बर्थ मिळेलच असे नाही. लवकर बुकिंग केल्यास शक्यता वाढते.\n- ग्रुप असला तरी सगळ्यांच्या सीट एकाच डब्यात मिळतील याची खात्री नाही; सीट रेल्वे ठरवते.\n- स्वतः उचलता येईल एवढेच सामान आणा, शक्यतो चाकांची बॅग. हमाल सगळीकडे मिळत नाहीत.\n- यात्रेचे बुकिंग नसलेल्या मित्रांना किंवा नातेवाईकांना खोली, जेवण किंवा स्थलदर्शनात सहभागी होता येणार नाही.\n# यात्रेदरम्यान\n- आमच्या टीमच्या सूचना पाळा आणि काही मदत लागल्यास त्यांना सांगा.\n- बसमध्ये पुढच्या-मागच्या सीटवर आळीपाळीने बसा. जागा ठरलेल्या नसतात.\n- यात्रेत डोक्यावर टोपी ठेवा. प्रत्येक प्रवाशाला आम्ही टोपी आणि साइड बॅग देतो.\n- रेल्वेत, मंदिरात किंवा पर्वतावर कचरा टाकू नका. तो पिशवीत जमा करून कचरापेटीत टाका.\n- धूम्रपान, मद्यपान आणि इतर कोणतीही नशा करण्यास सक्त मनाई आहे.\n- आपल्या सामानाची काळजी घ्या आणि मौल्यवान वस्तू घरीच ठेवा. हरवल्यास किंवा नुकसान झाल्यास आम्ही जबाबदार नाही.\n- ग्रुपचे फोटो आणि व्हिडिओ आम्ही प्रसिद्धीसाठी वापरू शकतो. तुम्हाला नको असल्यास आधी सांगा."
       },
       "hi": {
         "title": "श्री गिरनार – सोमनाथ – द्वारका *दर्शन* यात्रा",
@@ -160,57 +152,57 @@
           "द्वारका"
         ],
         "mealPlan": "शुद्ध शाकाहारी भोजन शामिल",
-        "shortDescription": "पुणे से एक ही यात्रा में गुजरात के तीन पवित्र धाम: गिरनार चढ़कर (या रोपवे से) अंबाजी और गुरु दत्तात्रेय के दर्शन, समुद्र किनारे सोमनाथ ज्योतिर्लिंग की आरती और द्वारकाधीश व नागेश्वर के दर्शन — होटल ठहराव, शुद्ध शाकाहारी भोजन और पूरे सफ़र में AC टेम्पो ट्रैवलर।",
+        "shortDescription": "पुणे से 6 दिन में गिरनार, सोमनाथ और द्वारका: रोपवे से ऊपर जाकर आगे गुरु दत्तात्रेय की पादुकाओं के दर्शन, सोमनाथ और नागेश्वर दो ज्योतिर्लिंग, द्वारकाधीश और बेट द्वारका। 3 टियर AC ट्रेन, ठहराव, शुद्ध शाकाहारी भोजन और रोपवे टिकट शामिल।",
         "itinerary": [
           {
-            "title": "पुणे → गुजरात · यात्रा की शुरुआत",
-            "description": "सुरक्षित सफ़र की छोटी प्रार्थना के बाद शाम को AC टेम्पो ट्रैवलर से पुणे से रवानगी। सौराष्ट्र की ओर रात भर का सफ़र, रास्ते में साफ़-सुथरे हाईवे रेस्टोरेंट में रात का खाना।"
+            "title": "पुणे → मुंबई → जूनागढ़, ट्रेन से",
+            "description": "सुबह पुणे से मुंबई के लिए रवाना। दोपहर की ट्रेन से जूनागढ़ का सफ़र शुरू। रात 3 टियर AC कोच में।"
           },
           {
-            "title": "जूनागढ़ आगमन · भवनाथ आरती",
-            "description": "दोपहर तक जूनागढ़ पहुँचकर होटल में चेक-इन। आराम के बाद पवित्र पर्वत की तलहटी, गिरनार तलेटी में भवनाथ महादेव मंदिर के दर्शन और शाम की आरती। चढ़ाई से पहले जल्दी भोजन और जल्दी आराम। ठहराव जूनागढ़ में।"
+            "title": "जूनागढ़ → सोमनाथ दर्शन",
+            "description": "सुबह जूनागढ़ पहुँचकर तैयार होंगे और नाश्ते के बाद सोमनाथ जाएँगे। ज्योतिर्लिंग दर्शन के बाद लौटते समय भालका तीर्थ, गीता मंदिर और त्रिवेणी संगम देखेंगे। ठहराव जूनागढ़ में। गिरनार पैदल चढ़ने वाले इसी रात चढ़ाई शुरू करेंगे।"
           },
           {
-            "title": "गिरनार दर्शन · सीढ़ियाँ या रोपवे",
-            "description": "सूर्योदय से पहले निकलें। जंगल के बीच प्राचीन पत्थर की सीढ़ियाँ चढ़ें, या गिरनार रोपवे से अंबाजी तक जाएँ (टिकट अलग) और हरी-भरी घाटियों का विहंगम नज़ारा देखें। अंबाजी माता और संगमरमर के जैन मंदिरों के दर्शन; जो और ऊपर जाना चाहें वे गुरु दत्तात्रेय शिखर तक जा सकते हैं। अपनी रफ़्तार से नीचे उतरें और होटल में आराम करें। ठहराव जूनागढ़ में।"
+            "title": "गिरनार · गुरु दत्तात्रेय दर्शन",
+            "description": "सुबह-सुबह रोपवे से ऊपर जाकर गुरु शिखर की ओर बढ़ेंगे। रास्ते में अंबा माता और गोरक्षनाथ के दर्शन। लौटते समय कमंडलु कुंड देखकर दोपहर में रोपवे से नीचे आएँगे। रात में द्वारका के लिए रवाना।"
           },
           {
-            "title": "जूनागढ़ विरासत दर्शन → सोमनाथ",
-            "description": "नाश्ते के बाद जूनागढ़ का इतिहास देखें: नक्काशीदार गुफ़ाओं और बावड़ियों वाला पहाड़ी उपरकोट क़िला, सजावटी महाबत मक़बरा और दरबार हॉल संग्रहालय। लगभग दो घंटे में सोमनाथ — शाम की आरती और समुद्र किनारे लाइट-एंड-साउंड शो। ठहराव सोमनाथ में।"
+            "title": "बेट द्वारका, नागेश्वर और द्वारकाधीश",
+            "description": "भोर में द्वारका आगमन। नाश्ते के बाद बेट द्वारका, रुक्मिणी मंदिर और नागेश्वर ज्योतिर्लिंग के दर्शन। द्वारका लौटकर मुख्य द्वारकाधीश मंदिर में दर्शन। रात का खाना और ठहराव द्वारका में।"
           },
           {
-            "title": "सोमनाथ दर्शन → द्वारका",
-            "description": "सुबह-सुबह सोमनाथ ज्योतिर्लिंग के दर्शन, फिर भालका तीर्थ और त्रिवेणी संगम। पोरबंदर के कीर्ति मंदिर पर रुकते हुए समुद्र तट के रास्ते द्वारका। द्वारकाधीश मंदिर में शाम की आरती और गोमती घाट पर सैर। ठहराव द्वारका में।"
+            "title": "द्वारका → मुंबई, ट्रेन से",
+            "description": "नाश्ते के बाद द्वारका से मुंबई के लिए वापसी। रात ट्रेन में।"
           },
           {
-            "title": "नागेश्वर, बेट द्वारका और वापसी का सफ़र",
-            "description": "सुबह नागेश्वर ज्योतिर्लिंग के दर्शन, ओखा से नाव द्वारा बेट द्वारका, फिर गोपी तालाब और रुक्मिणी देवी मंदिर। जल्दी रात का खाना खाकर पुणे की ओर रात भर का वापसी सफ़र।"
-          },
-          {
-            "title": "पुणे आगमन",
-            "description": "गिरनार, सोमनाथ और द्वारका का प्रसाद और आशीर्वाद लेकर शाम तक पुणे आगमन।"
+            "title": "मुंबई → पुणे · यात्रा समाप्त",
+            "description": "भोर में मुंबई पहुँचकर आगे पुणे के लिए रवाना। सुबह क़रीब 9 बजे पुणे आगमन।"
           }
         ],
         "inclusions": [
-          "पुणे से आने-जाने के लिए AC टेम्पो ट्रैवलर",
-          "4 रातें होटल ठहराव — जूनागढ़ 2, सोमनाथ 1, द्वारका 1 (ट्विन/ट्रिपल शेयरिंग)",
-          "प्लान के अनुसार शुद्ध शाकाहारी भोजन",
-          "हर मंदिर में दर्शन के लिए मार्गदर्शन",
-          "ड्राइवर भत्ता, टोल, पार्किंग और ईंधन",
-          "गाड़ी में पीने का पानी"
+          "3 टियर AC ट्रेन यात्रा",
+          "दर्शनीय स्थलों के लिए नॉन-AC बस",
+          "2–3 लोगों की शेयरिंग में ठहराव",
+          "रोज़ सुबह नाश्ता",
+          "रोज़ दो समय शुद्ध शाकाहारी भोजन",
+          "दिन में दो बार चाय",
+          "रोज़ पानी की दो बोतलें",
+          "गिरनार रोपवे टिकट"
         ],
         "exclusions": [
-          "गिरनार रोपवे और बेट द्वारका नाव का टिकट",
-          "लाइट-एंड-साउंड शो का टिकट",
-          "गिरनार पर डोली या कुली शुल्क",
-          "पूजा, दान और विशेष दर्शन शुल्क",
-          "स्मारकों और संग्रहालयों का प्रवेश शुल्क",
-          "निजी ख़र्च, यात्रा बीमा और शामिल सूची के बाहर कुछ भी"
+          "ट्रेन में चाय, नाश्ता, भोजन और पानी",
+          "किसी भी जगह का प्रवेश टिकट",
+          "डोली या कुली शुल्क",
+          "निजी ख़र्च और शामिल सूची के बाहर कुछ भी"
         ],
-        "seoTitle": "गिरनार सोमनाथ द्वारका दर्शन यात्रा पुणे से 6 रातें/7 दिन | My Yatra",
-        "seoDescription": "पुणे से AC टेम्पो ट्रैवलर द्वारा 6 रातें / 7 दिन की तीर्थयात्रा: गिरनार चढ़ाई या रोपवे, सोमनाथ ज्योतिर्लिंग आरती, द्वारकाधीश और नागेश्वर दर्शन, होटल ठहराव और शाकाहारी भोजन।"
+        "seoTitle": "गिरनार सोमनाथ द्वारका यात्रा पुणे से 5 रातें/6 दिन | My Yatra",
+        "seoDescription": "पुणे से 3 टियर AC ट्रेन द्वारा 6 दिन की गिरनार, सोमनाथ, द्वारका यात्रा। रोपवे टिकट, ठहराव, शाकाहारी भोजन और बेट द्वारका दर्शन शामिल।",
+        "fullDescription": "गुजरात के सौराष्ट्र में, जूनागढ़ शहर के पास गिरनार पर्वत खड़ा है। लगभग 1,117 मीटर ऊँचा यह इस इलाक़े का सबसे ऊँचा पर्वत है और दत्त उपासना के बहुत पुराने केंद्रों में से एक है।\n# कई नामों वाला पर्वत\nपुराने ग्रंथों में गिरनार को उज्जयंत और रैवतक कहा गया है। मान्यता है कि सुभद्रा हरण इसी क्षेत्र में हुआ था। हर साल कार्तिक शुक्ल एकादशी से पूर्णिमा तक तलहटी में बड़ा मेला लगता है।\n# श्रद्धालु यहाँ क्यों आते हैं\nगिरनार दत्त, शाक्त और जैन, तीनों परंपराओं के लिए पवित्र है। अंबा माता का मंदिर शक्तिपीठ माना जाता है, गोरख शिखर गुरु गोरक्षनाथ की तपस्या से जुड़ा है और 22वें जैन तीर्थंकर नेमिनाथ का निर्वाण यहीं हुआ। गुरु दत्तात्रेय शिखर पर उनकी स्वयंभू पादुकाएँ हैं।\n# चढ़ाई कैसी है\n- पूरे रास्ते में लगभग 10,000 सीढ़ियाँ हैं और कुछ जगह चढ़ाई खड़ी है। अंबा माता का मंदिर क़रीब 4,000 सीढ़ियों पर आता है।\n- शुरुआती हिस्सा रोपवे से पार होता है। वहाँ से आगे गोरक्षनाथ मंदिर और दत्त शिखर तक पैदल जाना होता है।\n- डोली मिलती है, पर कुछ हिस्सा ख़ुद चलना ही पड़ता है।\n- टॉर्च साथ रखें और तलहटी से लाठी ले लें। चढ़ते और उतरते समय इसका सहारा चाहिए होता है।\n- रास्ते में गिनी-चुनी दुकानें हैं, जहाँ पानी, बिस्किट और फल मिलते हैं।\n# इन जगहों के दर्शन होंगे\n- सोमनाथ ज्योतिर्लिंग, भालका तीर्थ, गीता मंदिर और त्रिवेणी संगम\n- भवनाथ मंदिर, अंबा माता, गोरक्षनाथ, गुरु दत्तात्रेय पादुका और कमंडलु कुंड\n- द्वारकाधीश मंदिर, बेट द्वारका, रुक्मिणी मंदिर और नागेश्वर ज्योतिर्लिंग",
+        "moreInfo": "# निकलने से पहले\n- यात्रा में महिलाएँ और पुरुष दोनों शामिल हो सकते हैं।\n- पहचान पत्र हमेशा साथ रखें।\n- पूरी यात्रा में सिर्फ़ शाकाहारी भोजन दिया जाता है।\n- नियमित दवाइयाँ पूरे सफ़र के लिए साथ लें। भोजन का समय बदल सकता है, इसलिए सूखे मेवे या बिस्किट भी रखें।\n- व्हीलचेयर जैसी सुविधाएँ हर जगह नहीं मिलतीं। बुज़ुर्ग और दिव्यांग यात्री इसे ध्यान में रखकर योजना बनाएँ।\n- परिस्थिति के अनुसार कार्यक्रम बदल सकता है।\n# बुकिंग और भुगतान\n- सीटें सीमित हैं और पहले आओ, पहले पाओ के आधार पर मिलती हैं।\n- हर यात्री को बुकिंग फ़ॉर्म भरना होगा। आपकी जानकारी गोपनीय रखी जाएगी।\n- बुकिंग के लिए प्रति व्यक्ति ₹5,000 देने होंगे। बाक़ी रक़म रवानगी से 15 दिन पहले दें; समय पर न देने पर बुकिंग रद्द हो सकती है।\n- भुगतान नक़द, चेक या ऑनलाइन ट्रांसफ़र से कर सकते हैं।\n- निजी कारण से बुकिंग रद्द करने पर ₹5,000 की अग्रिम राशि वापस नहीं होगी।\n- महामारी, तूफ़ान, बाढ़, बंद जैसे कारणों से यात्रा रद्द होने पर अग्रिम राशि वापस नहीं होगी, पर उसे अगली यात्रा में इस्तेमाल कर सकते हैं।\n- मौसम या स्थानीय परिस्थिति के कारण तारीख़ें बदल सकती हैं। ऐसा होने पर कम से कम 5 दिन पहले बताएँगे।\n# ठहराव और ट्रेन\n- गर्म पानी, कमोड और बेड की व्यवस्था रहती है। छोटे गाँवों में बिजली जाने पर कभी-कभी गर्म पानी की दिक़्क़त हो सकती है।\n- सबको लोअर बर्थ मिलना तय नहीं है। जल्दी बुकिंग करने पर संभावना बढ़ती है।\n- ग्रुप होने पर भी सबकी सीट एक ही कोच में मिलना तय नहीं है; सीट रेलवे तय करता है।\n- उतना ही सामान लाएँ जितना ख़ुद उठा सकें, हो सके तो पहियों वाला बैग। कुली हर जगह नहीं मिलते।\n- जिन दोस्तों या रिश्तेदारों की यात्रा में बुकिंग नहीं है, वे कमरे, भोजन या दर्शन में शामिल नहीं हो सकते।\n# यात्रा के दौरान\n- हमारी टीम के निर्देश मानें और मदद चाहिए तो उन्हें बताएँ।\n- बस में आगे-पीछे की सीटों पर बारी-बारी से बैठें। सीटें तय नहीं होतीं।\n- यात्रा में सिर पर टोपी रखें। हर यात्री को हम टोपी और साइड बैग देते हैं।\n- ट्रेन, मंदिर या पर्वत पर कचरा न फेंकें। उसे थैली में जमा करके कूड़ेदान में डालें।\n- धूम्रपान, शराब और किसी भी तरह का नशा सख़्त मना है।\n- अपने सामान का ध्यान रखें और क़ीमती चीज़ें घर पर छोड़ें। खोने या नुक़सान होने पर हम ज़िम्मेदार नहीं हैं।\n- ग्रुप के फ़ोटो और वीडियो हम प्रचार के लिए इस्तेमाल कर सकते हैं। आप न चाहें तो पहले बता दें।"
       }
-    }
+    },
+    "fullDescription": "Girnar rises beside Junagadh in Gujarat's Saurashtra region. At about 1,117 metres it is the highest mountain in the region, and one of the oldest centres of Datta worship in India.\n# A mountain of many names\nOld texts call Girnar Ujjayant and Raivatak, and tradition places Subhadra's elopement with Arjun here. A great fair still fills the foothills every year from Kartik Shuddha Ekadashi to Purnima.\n# Why devotees come\nGirnar is sacred to Datta, Shakti and Jain devotees alike. Amba Mata's temple is revered as a Shaktipeeth, Gorakh Shikhar is linked with Guru Gorakshanath's penance, and the 22nd Jain Tirthankar, Neminath, attained nirvana here. The Guru Dattatreya shikhar holds his swayambhu padukas.\n# What the climb is like\n- The full route has around 10,000 steps, steep in places. Amba Mata's temple comes at roughly 4,000 steps.\n- The ropeway covers the first stretch. From there you walk on to Gorakhnath and the Dattatreya shikhar.\n- Dolis are available, but you will still have to walk some parts yourself.\n- Carry a torch and take a walking stick at the base; you will need it going up and coming down.\n- There are only a few stalls on the way, selling water, biscuits and fruit.\n# Places you will visit\n- Somnath Jyotirlinga, Bhalka Tirth, Gita Mandir and Triveni Sangam\n- Bhavnath temple, Amba Mata, Gorakhnath, Guru Dattatreya padukas and Kamandalu Kund\n- Dwarkadhish temple, Bet Dwarka, Rukmini temple and Nageshwar Jyotirlinga",
+    "moreInfo": "# Before you travel\n- The yatra is open to both women and men.\n- Carry your identity card with you at all times.\n- Only vegetarian food is served throughout the yatra.\n- If you take regular medicines, bring enough for the full trip. Keep dry fruit or biscuits too, as meal times can shift.\n- Wheelchairs and similar facilities are not available everywhere, so elderly and disabled travellers should plan for this.\n- The programme may change depending on conditions.\n# Booking and payment\n- Seats are limited and given on a first come, first served basis.\n- Every traveller fills in a booking form. Your details are kept private.\n- Pay ₹5,000 per person to book. The balance is due 15 days before departure; if it is not paid in time, the booking may be cancelled.\n- You can pay by cash, cheque or online transfer.\n- The ₹5,000 advance is not refunded if you cancel for personal reasons.\n- If the yatra is cancelled because of an epidemic, storm, flood, bandh or similar event, the advance is not refunded, but you can use it for a later yatra.\n- Dates may change because of weather or local conditions. We will tell you at least 5 days before.\n# Stay and train\n- Hot water, western toilets and beds are arranged. In small villages, a power cut can sometimes affect hot water.\n- Lower berths cannot be promised to everyone. Booking early improves your chances.\n- Groups may not get seats in the same coach, as the railway allots them.\n- Bring only the luggage you can carry yourself, preferably a bag with wheels. Porters are not available everywhere.\n- Friends or relatives who are not booked on the yatra cannot join the rooms, meals or sightseeing.\n# During the yatra\n- Please follow the instructions of our tour team, and tell them if you need any help.\n- Take turns with the front and back seats in the bus. Seats are not fixed.\n- Keep your head covered with a cap during the yatra. We give each traveller a cap and a side bag.\n- Do not litter on the train, in temples or on the mountain. Collect your waste in a bag and use a dustbin.\n- Smoking, alcohol and other intoxicants are strictly not allowed.\n- Look after your belongings and leave valuables at home. We are not responsible for loss or damage.\n- We may use group photos and videos to promote our tours. Tell us beforehand if you do not want to appear."
   },
   {
     "id": "pkg-mathura-vrindavan-01",

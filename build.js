@@ -63,6 +63,11 @@ const REMOVED_PATHS = [
   '/states/kerala/'
 ];
 
+// Trips whose web address changed: old shared links open the new page.
+const RENAMED_PATHS = {
+  '/tours/girnar-somnath-dwarka-darshan-yatra-6n-7d/': '/tours/girnar-somnath-dwarka-darshan-yatra/'
+};
+
 /* ---------- Small helpers ---------- */
 const read = (p) => fs.readFileSync(p, 'utf8');
 const readJSON = (p) => {
@@ -271,7 +276,7 @@ function localizePackage(p, code) {
   if (code === 'en') return p;
   const tr = (p.translations || {})[code] || {};
   const out = Object.assign({}, p);
-  for (const k of ['title', 'startCity', 'mealPlan', 'shortDescription', 'seoTitle', 'seoDescription']) if (tr[k]) out[k] = tr[k];
+  for (const k of ['title', 'startCity', 'mealPlan', 'shortDescription', 'fullDescription', 'moreInfo', 'seoTitle', 'seoDescription']) if (tr[k]) out[k] = tr[k];
   for (const k of ['cities', 'inclusions', 'exclusions']) if (Array.isArray(tr[k]) && tr[k].some(Boolean)) out[k] = tr[k].filter(Boolean);
   if (Array.isArray(tr.itinerary)) {
     out.itinerary = p.itinerary.map((d, i) => Object.assign({}, d, {
@@ -300,6 +305,21 @@ function enrich(p, index) {
     priceValue: now,
     ticketCode: `MY-${code.toUpperCase()}-${String(index + 1).padStart(3, '0')}`
   });
+}
+
+// Simple text format for the long fields: "# Heading", "- list item", anything else is a paragraph.
+function textSections(text) {
+  const sections = [{ title: '', html: '' }];
+  let items = [];
+  const flush = () => { if (items.length) sections[sections.length - 1].html += `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`; items = []; };
+  for (const line of String(text || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+    if (/^-\s+/.test(line)) { items.push(line.replace(/^-\s+/, '')); continue; }
+    flush();
+    if (/^#\s+/.test(line)) sections.push({ title: line.replace(/^#\s+/, ''), html: '' });
+    else sections[sections.length - 1].html += `<p>${esc(line)}</p>`;
+  }
+  flush();
+  return sections.filter((x) => x.title || x.html);
 }
 
 function titleHtml(title) {
@@ -544,6 +564,15 @@ function build() {
         </li>`).join(''),
         inclusionsHtml: p.inclusions.map((x) => `<li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>${esc(x)}</span></li>`).join(''),
         exclusionsHtml: p.exclusions.map((x) => `<li><span class="tick"><svg class="icon"><use href="#i-x"/></svg></span><span>${esc(x)}</span></li>`).join(''),
+        aboutHtml: p.fullDescription ? `<div class="prose-block">${textSections(p.fullDescription).map((x) => (x.title ? `<h3>${esc(x.title)}</h3>` : '') + x.html).join('')}</div>` : '',
+        moreInfoSection: p.moreInfo ? `
+    <section aria-labelledby="more-title" data-reveal>
+      <p class="eyebrow">${esc(t('pkg.moreEyebrow'))}</p>
+      <h2 class="block-title" id="more-title">${esc(t('pkg.moreInfo'))}</h2>
+      <div class="more-info">${textSections(p.moreInfo).map((x, i) => x.title
+        ? `<details${i === 0 ? ' open' : ''}><summary>${esc(x.title)}</summary><div class="prose-block">${x.html}</div></details>`
+        : `<div class="prose-block">${x.html}</div>`).join('')}</div>
+    </section>` : '',
         ticketNo: `${t('fmt.ticketNo')} ${p.ticketCode}`,
         mealShort: String(p.mealPlan || '—').split(/\s[(+]/)[0],
         wasHtml: p.priceWas ? `<span class="price__was">${p.priceWas}</span>` : '',
@@ -918,7 +947,10 @@ function build() {
   fs.writeFileSync(path.join(DIST, '_redirects'), LANGS.flatMap((l) => closedPaths.flatMap((p) => [
     `${l.prefix}${p.slice(0, -1)} ${l.prefix}/tours/ 302`,
     `${l.prefix}${p} ${l.prefix}/tours/ 302`
-  ])).join('\n') + '\n');
+  ]).concat(Object.entries(RENAMED_PATHS).filter(([from, to]) => live.has(to) && !live.has(from)).flatMap(([from, to]) => [
+    `${l.prefix}${from.slice(0, -1)} ${l.prefix}${to} 301`,
+    `${l.prefix}${from} ${l.prefix}${to} 301`
+  ]))).join('\n') + '\n');
 
   /* ----- Cloudflare Pages headers ----- */
   fs.writeFileSync(path.join(DIST, '_headers'), [

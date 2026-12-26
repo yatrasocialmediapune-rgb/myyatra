@@ -18,7 +18,7 @@
   var THEMES = ['Pilgrimage', 'Honeymoon', 'Family', 'Hill Station', 'Beach', 'Wildlife', 'Weekend'];
   var STATES = ['Andaman & Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra & Nagar Haveli and Daman & Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu & Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
   var MEALS = ['Room only (EP)', 'Breakfast only (CP)', 'Breakfast & Dinner (MAP)', 'All meals (AP)'];
-  var FIELD_ORDER = ['id', 'slug', 'title', 'state', 'cities', 'themes', 'nights', 'days', 'startCity', 'minPeople', 'mealPlan', 'price', 'salePrice', 'featured', 'published', 'comingSoon', 'coverImage', 'gallery', 'shortDescription', 'itinerary', 'inclusions', 'exclusions', 'seoTitle', 'seoDescription', 'updatedAt', 'translations'];
+  var FIELD_ORDER = ['id', 'slug', 'title', 'state', 'cities', 'themes', 'nights', 'days', 'startCity', 'minPeople', 'mealPlan', 'price', 'salePrice', 'featured', 'published', 'comingSoon', 'coverImage', 'gallery', 'shortDescription', 'fullDescription', 'itinerary', 'inclusions', 'exclusions', 'moreInfo', 'seoTitle', 'seoDescription', 'updatedAt', 'translations'];
   // Extra website languages. English is the main text; these are optional translations.
   var TR_LANGS = [['mr', 'मराठी', 'Marathi'], ['hi', 'हिंदी', 'Hindi']];
   var IMG_MAX = 1600, IMG_VARIANTS = [800, 480], IMG_QUALITY = 0.82;
@@ -524,6 +524,7 @@
       // Description
       '<section class="panel"><div class="panel__head"><h2>Description</h2></div>' +
       field('Short description', '<textarea class="input" id="f-desc" data-f="shortDescription" rows="4" maxlength="600">' + esc(d.shortDescription) + '</textarea>', 'Shown on the package page and in search results. 160–320 characters works best.', { req: true, key: 'shortDescription', id: 'f-desc', counter: 'shortDescription' }) +
+      field('Full description', '<textarea class="input" id="f-full" data-f="fullDescription" rows="10">' + esc(d.fullDescription || '') + '</textarea>', 'Start a line with # for a heading, or - for a list item. Leave empty to hide this section.', { key: 'fullDescription', id: 'f-full' }) +
       '</section>' +
 
       // Itinerary
@@ -535,6 +536,11 @@
       '<section class="panel"><div class="panel__head"><h2>Inclusions &amp; exclusions</h2></div><div class="lists">' +
       listBlock('inclusions', 'Included', 'e.g. Daily breakfast') + listBlock('exclusions', 'Not included', 'e.g. Flights to Kochi') +
       '</div></section>' +
+
+      // More information
+      '<section class="panel"><div class="panel__head"><h2>More information</h2></div>' +
+      field('Rules, booking terms and tips', '<textarea class="input" id="f-more" data-f="moreInfo" rows="12">' + esc(d.moreInfo || '') + '</textarea>', 'Start a line with # for a heading, or - for a list item. Leave empty to hide this section.', { key: 'moreInfo', id: 'f-more' }) +
+      '</section>' +
 
       // SEO
       '<section class="panel"><div class="panel__head"><div><h2>Search engines (SEO)</h2><p>Leave empty to generate from the title and description.</p></div><button class="btn btn--ghost btn--sm" type="button" data-action="seo-suggest">Suggest</button></div>' +
@@ -823,6 +829,7 @@
     var t = function (s) { return String(s == null ? '' : s).trim(); };
     var p = clone(d);
     p.title = t(p.title); p.slug = slugify(p.slug); p.state = t(p.state); p.startCity = t(p.startCity); p.mealPlan = t(p.mealPlan);
+    p.fullDescription = t(p.fullDescription) || undefined; p.moreInfo = t(p.moreInfo) || undefined;
     p.shortDescription = t(p.shortDescription); p.seoTitle = t(p.seoTitle); p.seoDescription = t(p.seoDescription);
     p.cities = p.cities.map(t).filter(Boolean);
     p.inclusions = p.inclusions.map(t).filter(Boolean);
@@ -834,7 +841,7 @@
     var trOut = {};
     Object.keys(p.translations || {}).forEach(function (lang) {
       var src = p.translations[lang] || {}, o = {};
-      ['title', 'startCity', 'mealPlan', 'shortDescription', 'seoTitle', 'seoDescription'].forEach(function (k) { if (t(src[k])) o[k] = t(src[k]); });
+      ['title', 'startCity', 'mealPlan', 'shortDescription', 'fullDescription', 'moreInfo', 'seoTitle', 'seoDescription'].forEach(function (k) { if (t(src[k])) o[k] = t(src[k]); });
       ['cities', 'inclusions', 'exclusions'].forEach(function (k) { var a = (src[k] || []).map(t).filter(Boolean); if (a.length) o[k] = a; });
       var days = keptDays.map(function (i) { var x = (src.itinerary || [])[i] || {}; return { title: t(x.title), description: t(x.description) }; });
       if (days.some(function (x) { return x.title || x.description; })) o.itinerary = days;
@@ -875,7 +882,7 @@
   function trFilled(lang) {
     var d = S.draft, o = (d.translations || {})[lang] || {}, total = 0, done = 0;
     var has = function (v) { return Array.isArray(v) ? v.some(function (x) { return String(x || '').trim(); }) : String(v || '').trim(); };
-    ['title', 'shortDescription', 'startCity', 'mealPlan', 'cities', 'inclusions', 'exclusions'].forEach(function (k) { if (has(d[k])) { total++; if (has(o[k])) done++; } });
+    ['title', 'shortDescription', 'fullDescription', 'moreInfo', 'startCity', 'mealPlan', 'cities', 'inclusions', 'exclusions'].forEach(function (k) { if (has(d[k])) { total++; if (has(o[k])) done++; } });
     d.itinerary.forEach(function (day, i) { total++; var x = (o.itinerary || [])[i] || {}; if (String(x.title || '').trim() && String(x.description || '').trim()) done++; });
     return [done, total];
   }
@@ -906,6 +913,7 @@
       '<div class="grid2">' + inp('startCity', 'Starting city', d.startCity) + inp('mealPlan', 'Meal plan', d.mealPlan) + '</div>' +
       '<div class="f"><label for="tr-cities">Cities covered <span class="hint">(comma separated)</span></label><input class="input" id="tr-cities" data-tr="' + lang + '.cities" data-kind="csv" lang="' + lang + '" value="' + esc((o.cities || []).join(', ')) + '">' + ref(d.cities.join(', ')) + '</div>' +
       inp('shortDescription', 'Short description', d.shortDescription, true, 4) +
+      inp('fullDescription', 'Full description', d.fullDescription, true, 10) +
       '<div class="f"><span class="f__label">Day-by-day itinerary</span><ol class="days">' +
       (d.itinerary.length ? d.itinerary.map(function (day, i) {
         var x = (o.itinerary || [])[i] || {};
@@ -914,6 +922,7 @@
           '<textarea class="input" rows="3" data-tr="' + lang + '.description" data-kind="day" data-idx="' + i + '" lang="' + lang + '" aria-label="Day ' + (i + 1) + ' description (' + name[2] + ')">' + esc(x.description || '') + '</textarea>' + ref(day.description) + '</li>';
       }).join('') : '<li class="empty-note">Add days to the English itinerary first.</li>') + '</ol></div>' +
       '<div class="lists">' + lines('inclusions', 'Included', d.inclusions) + lines('exclusions', 'Not included', d.exclusions) + '</div>' +
+      inp('moreInfo', 'More information', d.moreInfo, true, 12) +
       inp('seoTitle', 'SEO title', '') + inp('seoDescription', 'SEO description', '', true, 2) +
       '<p class="hint">SEO fields can stay empty — they are generated from the translated title and description.</p>';
     updateTrCounts();

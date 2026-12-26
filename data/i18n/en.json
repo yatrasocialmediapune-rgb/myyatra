@@ -139,6 +139,8 @@
     "ctaText": "Share your dates, budget and who's travelling. You'll get a day-by-day plan and a clear per-person price on WhatsApp."
   },
   "pkg": {
+    "moreEyebrow": "Good to know",
+    "moreInfo": "More information",
     "planTrip": "Plan this trip",
     "dayByDayRoute": "Day-by-day route",
     "duration": "Duration",
