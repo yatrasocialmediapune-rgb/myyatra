@@ -18,7 +18,7 @@
   var THEMES = ['Pilgrimage', 'Honeymoon', 'Family', 'Hill Station', 'Beach', 'Wildlife', 'Weekend'];
   var STATES = ['Andaman & Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra & Nagar Haveli and Daman & Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu & Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
   var MEALS = ['Room only (EP)', 'Breakfast only (CP)', 'Breakfast & Dinner (MAP)', 'All meals (AP)'];
-  var FIELD_ORDER = ['id', 'slug', 'title', 'state', 'cities', 'themes', 'nights', 'days', 'startCity', 'minPeople', 'mealPlan', 'price', 'salePrice', 'featured', 'published', 'coverImage', 'gallery', 'shortDescription', 'itinerary', 'inclusions', 'exclusions', 'seoTitle', 'seoDescription', 'updatedAt', 'translations'];
+  var FIELD_ORDER = ['id', 'slug', 'title', 'state', 'cities', 'themes', 'nights', 'days', 'startCity', 'minPeople', 'mealPlan', 'price', 'salePrice', 'featured', 'published', 'comingSoon', 'coverImage', 'gallery', 'shortDescription', 'itinerary', 'inclusions', 'exclusions', 'seoTitle', 'seoDescription', 'updatedAt', 'translations'];
   // Extra website languages. English is the main text; these are optional translations.
   var TR_LANGS = [['mr', 'मराठी', 'Marathi'], ['hi', 'हिंदी', 'Hindi']];
   var IMG_MAX = 1600, IMG_VARIANTS = [800, 480], IMG_QUALITY = 0.82;
@@ -314,13 +314,14 @@
     setTop('Dashboard', '<a class="btn btn--primary btn--sm" href="#/new">' + icon('a-plus') + '<span>New package</span></a>');
     var P = S.packages;
     var pub = P.filter(function (p) { return p.published; }).length;
+    var soonN = P.filter(function (p) { return p.published && p.comingSoon; }).length;
     var feat = P.filter(function (p) { return p.featured; }).length;
     var last = P.map(function (p) { return p.updatedAt; }).filter(Boolean).sort().pop();
     var recent = P.slice().sort(function (a, b) { return String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')); }).slice(0, 5);
     $('#view').innerHTML =
       '<div class="kpis">' +
       kpi('Total packages', P.length, P.length ? pub + ' live on the site' : 'Add your first trip', true) +
-      kpi('Published', pub, 'Visible to visitors') +
+      kpi('Published', pub, soonN ? soonN + ' of them coming soon' : 'Visible to visitors') +
       kpi('Drafts', P.length - pub, 'Hidden until published') +
       kpi('Featured', feat, 'Shown on the home page') +
       '</div>' +
@@ -342,12 +343,12 @@
     return '<li class="prow">' +
       '<div class="prow__thumb">' + (p.coverImage ? '<img src="' + esc(imgSrc(p.coverImage)) + '" alt="" loading="lazy">' : '') + '</div>' +
       '<div class="prow__main"><a class="prow__title" href="#/edit/' + id + '">' + esc(plain(p.title) || 'Untitled') + '</a>' +
-      '<div class="prow__meta"><span>' + esc(p.state || '—') + '</span><span>' + (p.nights || 0) + 'N/' + (p.days || 0) + 'D</span><span>' + inr(p.salePrice && p.salePrice < p.price ? p.salePrice : p.price) + '</span><span>Updated ' + fmtDate(p.updatedAt) + '</span></div>' +
-      '<div class="prow__badges">' + (p.published ? '<span class="st st--live">Published</span>' : '<span class="st st--draft">Draft</span>') + (p.featured ? '<span class="st st--feat">' + icon('a-star') + 'Featured</span>' : '') + '</div></div>' +
+      '<div class="prow__meta"><span>' + esc(p.state || '—') + '</span><span>' + (p.nights || 0) + 'N/' + (p.days || 0) + 'D</span><span>' + (p.price ? inr(p.salePrice && p.salePrice < p.price ? p.salePrice : p.price) : 'No price yet') + '</span><span>Updated ' + fmtDate(p.updatedAt) + '</span></div>' +
+      '<div class="prow__badges">' + (p.published ? (p.comingSoon ? '<span class="st st--soon">Coming soon</span>' : '<span class="st st--live">Published</span>') : '<span class="st st--draft">Draft</span>') + (p.featured ? '<span class="st st--feat">' + icon('a-star') + 'Featured</span>' : '') + '</div></div>' +
       '<div class="prow__actions">' +
       '<a class="ibtn" href="#/edit/' + id + '" title="Edit" aria-label="Edit ' + esc(plain(p.title)) + '">' + icon('a-edit') + '</a>' +
       '<a class="ibtn" href="#/dup/' + id + '" title="Duplicate" aria-label="Duplicate ' + esc(plain(p.title)) + '">' + icon('a-copy') + '</a>' +
-      (p.published ? '<a class="ibtn" href="/tours/' + esc(p.slug) + '/" target="_blank" rel="noopener" title="View on site" aria-label="View ' + esc(plain(p.title)) + ' on the website">' + icon('a-eye') + '</a>' : '') +
+      (p.published && !p.comingSoon ? '<a class="ibtn" href="/tours/' + esc(p.slug) + '/" target="_blank" rel="noopener" title="View on site" aria-label="View ' + esc(plain(p.title)) + ' on the website">' + icon('a-eye') + '</a>' : '') +
       '<button class="ibtn" type="button" data-action="delete" data-id="' + esc(p.id) + '" title="Delete" aria-label="Delete ' + esc(plain(p.title)) + '">' + icon('a-trash') + '</button>' +
       '</div></li>';
   }
@@ -364,7 +365,7 @@
       '<div class="filters-row">' +
       '<label class="search-input"><span class="sr-only">Search packages</span>' + icon('a-search') + '<input class="input" type="search" id="pq" placeholder="Search title, city or slug" value="' + esc(listState.q) + '"></label>' +
       '<label><span class="sr-only">Filter by state</span><select class="input" id="ps"><option value="">All states</option>' + states.map(function (s) { return '<option' + (s === listState.state ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></label>' +
-      '<label><span class="sr-only">Filter by status</span><select class="input" id="pst"><option value="">All statuses</option><option value="live"' + (listState.status === 'live' ? ' selected' : '') + '>Published</option><option value="draft"' + (listState.status === 'draft' ? ' selected' : '') + '>Drafts</option><option value="feat"' + (listState.status === 'feat' ? ' selected' : '') + '>Featured</option></select></label>' +
+      '<label><span class="sr-only">Filter by status</span><select class="input" id="pst"><option value="">All statuses</option><option value="live"' + (listState.status === 'live' ? ' selected' : '') + '>Published</option><option value="draft"' + (listState.status === 'draft' ? ' selected' : '') + '>Drafts</option><option value="soon"' + (listState.status === 'soon' ? ' selected' : '') + '>Coming soon</option><option value="feat"' + (listState.status === 'feat' ? ' selected' : '') + '>Featured</option></select></label>' +
       '</div><p class="hint" id="pcount"></p><ul class="plist" id="plist"></ul></section>';
     var draw = function () {
       var q = listState.q.toLowerCase();
@@ -372,6 +373,7 @@
         if (listState.state && p.state !== listState.state) return false;
         if (listState.status === 'live' && !p.published) return false;
         if (listState.status === 'draft' && p.published) return false;
+        if (listState.status === 'soon' && !p.comingSoon) return false;
         if (listState.status === 'feat' && !p.featured) return false;
         if (q && [p.title, p.slug, p.state, p.startCity].concat(p.cities || []).join(' ').toLowerCase().indexOf(q) === -1) return false;
         return true;
@@ -475,7 +477,7 @@
     S.daysTouched = !isNew;
 
     setTop(isNew ? (duplicate ? 'Duplicate package' : 'New package') : esc(plain(d.title)),
-      (!isNew && d.published ? '<a class="btn btn--ghost btn--sm" href="/tours/' + esc(d.slug) + '/" target="_blank" rel="noopener">' + icon('a-eye') + '<span class="hide-sm">View</span></a>' : '') +
+      (!isNew && d.published && !d.comingSoon ? '<a class="btn btn--ghost btn--sm" href="/tours/' + esc(d.slug) + '/" target="_blank" rel="noopener">' + icon('a-eye') + '<span class="hide-sm">View</span></a>' : '') +
       '<button class="btn btn--primary btn--sm" type="button" data-action="save">' + icon('a-check') + '<span>Save</span></button>');
 
     var v = $('#view');
@@ -510,6 +512,7 @@
       '<div class="grid2">' +
       '<label class="toggle"><input type="checkbox" data-f="published" data-type="bool"' + (d.published ? ' checked' : '') + '><span class="toggle__track"></span><span>Published<small>Visible on the website</small></span></label>' +
       '<label class="toggle"><input type="checkbox" data-f="featured" data-type="bool"' + (d.featured ? ' checked' : '') + '><span class="toggle__track"></span><span>Featured<small>Shown on the home page</small></span></label>' +
+      '<label class="toggle"><input type="checkbox" data-f="comingSoon" data-type="bool"' + (d.comingSoon ? ' checked' : '') + '><span class="toggle__track"></span><span>Coming soon<small>Shows the card only. It can’t be opened or booked</small></span></label>' +
       '</div></section>' +
 
       // Photos
@@ -621,14 +624,14 @@
     var meta = [d.startCity].concat(d.themes.slice(0, 2)).filter(Boolean).join(' · ');
     var route = (d.cities.length ? d.cities : [d.startCity || 'City']).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('');
     $('#preview').innerHTML =
-      '<article class="pcard"><div class="pcard__media">' +
+      '<article class="pcard' + (d.comingSoon ? ' pcard--soon' : '') + '"><div class="pcard__media">' +
       (d.coverImage ? '<img src="' + esc(imgSrc(d.coverImage)) + '" alt="">' : '<div style="display:grid;place-items:center;height:100%;color:var(--navy-700)">' + icon('a-image') + '</div>') +
       '<span class="stamp"><span>' + esc(stateShort(d.state) || 'State') + '</span></span>' +
-      (d.featured ? '<span class="badge badge--navy pcard__flag">Bestseller</span>' : '') +
+      (d.comingSoon ? '<span class="badge badge--orange pcard__flag">' + icon('i-clock') + 'Coming soon</span>' : d.featured ? '<span class="badge badge--navy pcard__flag">Bestseller</span>' : '') +
       '<span class="pcard__duration">' + icon('i-clock') + (d.nights || 0) + 'N / ' + (d.days || 0) + 'D</span></div>' +
       '<div class="pcard__body"><p class="meta">' + esc(meta || 'City · Theme') + '</p><h3 class="pcard__title">' + esc(plain(d.title) || 'Package title') + '</h3><p class="pcard__route">' + route + '</p></div>' +
-      '<div class="pcard__stub"><div class="price"><span class="price__label">Per person from</span>' + (sale ? '<span class="price__was">' + inr(d.price) + '</span>' : '') + '<span class="price__now">' + inr(sale || d.price) + '</span></div><span class="pcard__go" aria-hidden="true">' + icon('i-arrow') + '</span></div></article>' +
-      '<p class="hint" style="text-align:center">' + (d.published ? 'Will be visible on the website.' : 'Draft — hidden from the website.') + '</p>';
+      (d.comingSoon ? '</article>' : '<div class="pcard__stub"><div class="price"><span class="price__label">Per person from</span>' + (sale ? '<span class="price__was">' + inr(d.price) + '</span>' : '') + '<span class="price__now">' + inr(sale || d.price) + '</span></div><span class="pcard__go" aria-hidden="true">' + icon('i-arrow') + '</span></div></article>') +
+      '<p class="hint" style="text-align:center">' + (d.published ? (d.comingSoon ? 'Will show as “Coming soon”, without a price or its own page.' : 'Will be visible on the website.') : 'Draft — hidden from the website.') + '</p>';
   }
   function stateShort(s) { return { 'Jammu & Kashmir': 'Kashmir', 'Andaman & Nicobar Islands': 'Andaman', 'Himachal Pradesh': 'Himachal', 'Arunachal Pradesh': 'Arunachal', 'Andhra Pradesh': 'Andhra' }[s] || s; }
   function suggestSeo(d) {
@@ -656,7 +659,7 @@
     $('#meta').innerHTML =
       '<span>ID: <b>' + esc(d.id || 'assigned on first save') + '</b></span>' +
       '<span>Last updated: <b>' + fmtDate(d.updatedAt) + '</b></span>' +
-      '<span>Status: <b>' + (d.published ? 'Published' : 'Draft') + (d.featured ? ' · Featured' : '') + '</b></span>' +
+      '<span>Status: <b>' + (d.published ? (d.comingSoon ? 'Coming soon' : 'Published') : 'Draft') + (d.featured ? ' · Featured' : '') + '</b></span>' +
       '<span>Photos: <b>' + d.gallery.length + '</b>' + (Object.keys(S.pending).length ? ' (' + Object.keys(S.pending).length + ' new, uploaded on save)' : '') + '</span>';
   }
   function markDirty() {
@@ -843,6 +846,7 @@
     if (!p.gallery.length) p.coverImage = '';
     ['nights', 'days', 'minPeople', 'price', 'salePrice'].forEach(function (k) { p[k] = Math.max(0, parseInt(p[k], 10) || 0); });
     p.featured = !!p.featured; p.published = !!p.published;
+    p.comingSoon = p.comingSoon ? true : undefined;
     FIELD_ORDER.forEach(function (k) { if (p[k] !== undefined) out[k] = p[k]; });
     return out;
   }
@@ -926,12 +930,14 @@
     if (!p.state) e.push(['state', 'Choose a state.']);
     if (!p.days) e.push(['days', 'Days must be at least 1.']);
     if (p.nights > p.days) e.push(['nights', 'Nights cannot be more than days.']);
-    if (!p.price) e.push(['price', 'Enter the price per person.']);
+    if (!p.price && !p.comingSoon) e.push(['price', 'Enter the price per person.']);
     if (p.salePrice && p.salePrice >= p.price) e.push(['salePrice', 'Sale price must be lower than the price (or leave it empty).']);
     if (!p.coverImage) e.push(['coverImage', 'Add at least one photo.']);
     if (p.published) {
-      if (!p.startCity) e.push(['startCity', 'Add the starting city (needed when published).']);
       if (!p.themes.length) e.push(['themes', 'Pick at least one theme (needed when published).']);
+    }
+    if (p.published && !p.comingSoon) {
+      if (!p.startCity) e.push(['startCity', 'Add the starting city (needed when published).']);
       if (!p.shortDescription) e.push(['shortDescription', 'Add a short description (needed when published).']);
       if (!p.itinerary.length) e.push(['itinerary', 'Add at least one day (needed when published).']);
     }

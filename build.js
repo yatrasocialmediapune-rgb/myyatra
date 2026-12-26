@@ -53,6 +53,16 @@ const STATIC_PAGES = [
   { slug: 'privacy-policy', legal: true }, { slug: 'terms', legal: true }, { slug: 'cancellation-refund', legal: true }
 ];
 
+// Pages of trips that were removed; old shared links go to the tour list.
+const REMOVED_PATHS = [
+  '/tours/kashmir-lakes-meadows-4n-5d/',
+  '/tours/dwarka-somnath-yatra-3n-4d/',
+  '/tours/pune-girnar-darshan-yatra-4n-5d/',
+  '/tours/kerala-hills-and-backwaters-5n-6d/',
+  '/states/jammu-kashmir/',
+  '/states/kerala/'
+];
+
 /* ---------- Small helpers ---------- */
 const read = (p) => fs.readFileSync(p, 'utf8');
 const readJSON = (p) => {
@@ -355,10 +365,13 @@ function build() {
     const siteL = localizeSite(site, L.code);
     const lp = L.prefix;
     const home = lp + '/';
-    const packages = packagesBase.map((p) => {
+    const everyPackage = packagesBase.map((p) => {
       const lpkg = localizePackage(p, L.code);
       return Object.assign(lpkg, { plainTitle: plainTitle(lpkg.title), url: lp + p.path, stateUrl: `${lp}/states/${p.stateSlug}/` });
     });
+    // "Coming soon" trips only appear as a card that can't be opened: no page, price, filters or sitemap entry.
+    const packages = everyPackage.filter((p) => !p.comingSoon);
+    const soon = everyPackage.filter((p) => p.comingSoon);
 
     /* ----- Localized names ----- */
     const stateName = (s) => (d.states && d.states[s]) || s;
@@ -457,6 +470,15 @@ function build() {
 
     const card = (p, i = 0) => {
       const route = (p.cities.length ? p.cities : [p.startCity]).map((c) => `<span>${esc(c)}</span>`).join('');
+      if (p.comingSoon) return render(tpl(path.join(TPL, 'partials', 'package-card-soon.html')), {
+        i,
+        image: img(p.coverImage, p.plainTitle, { sizes: '(min-width: 1080px) 400px, (min-width: 760px) 50vw, 84vw' }),
+        stateShort: stateShort(p.state),
+        soonLabel: t('card.comingSoon'),
+        metaLine: [p.startCity, ...p.themes.slice(0, 2).map(themeName)].filter(Boolean).join(' · '),
+        title: p.plainTitle,
+        routeHtml: route
+      }, 'package-card-soon');
       return render(tpl(path.join(TPL, 'partials', 'package-card.html')), {
         i,
         image: img(p.coverImage, p.plainTitle, { sizes: '(min-width: 1080px) 400px, (min-width: 760px) 50vw, 84vw' }),
@@ -633,7 +655,7 @@ function build() {
     /* ----- Home ----- */
     {
       const featured = packages.filter((p) => p.featured);
-      const featuredList = (featured.length ? featured : packages).slice(0, 6);
+      const featuredList = [...(featured.length ? featured : packages), ...soon.filter((p) => p.featured)].slice(0, 9);
 
       const themeTiles = HOME_THEMES.map((th, i) => {
         const info = themeInfo(th), n = themesIn(th).length;
@@ -674,6 +696,9 @@ function build() {
           tiles += `<g class="tile${isHome ? ' tile--home' : ''}" aria-hidden="true"><title>${esc(stateName(name))}</title>${body}</g>`;
         }
       });
+      // One or two open trips would make these two numbers look odd, so they wait until there are three.
+      const countStats = packages.length < 3 ? '' : [[packages.length, '<sup>+</sup>', 'home.statPackages'], [states.length, '', 'home.statStates']]
+        .map(([n, sup, key]) => `<div class="stat"><span class="stat__num"><span data-counter="${n}">${n}</span>${sup}</span><span class="meta">${esc(t(key))}</span></div>`).join('');
       const indiaMap = `<svg viewBox="0 0 600 540" role="group" aria-label="${esc(t('home.mapAria'))}">${routes}${tiles}</svg>`;
 
       const testimonials = (siteL.testimonials || []).map((x, i) => `
@@ -690,7 +715,7 @@ function build() {
         popularLinks,
         viewAll: t('home.viewAll', { n: packages.length }),
         featuredCards: featuredList.map((p, i) => card(p, i)).join(''),
-        themeTiles, stateStamps, indiaMap, testimonials,
+        themeTiles, stateStamps, indiaMap, testimonials, countStats,
         travellersFormatted: Number(site.stats?.travellers || 0).toLocaleString('en-IN')
       }), 'home');
 
@@ -731,11 +756,11 @@ function build() {
       const durations = [['', t('search.anyLength')], ['1-3', t('search.d13'), 1, 4], ['4-6', t('search.d46'), 4, 7], ['7-99', t('search.d7'), 7, 100]];
       const budgets = [['', t('tours.anyBudget')], ['0-15000', t('tours.under15'), 0, 15000], ['15000-25000', '₹15,000 – ₹25,000', 15000, 25000], ['25000-40000', '₹25,000 – ₹40,000', 25000, 40000], ['40000-9999999', '₹40,000+', 40000, Infinity]];
       const list = ordered(packages);
-      const cards = list.map((p, i) => {
+      const cards = [...list, ...ordered(soon)].map((p, i) => {
         const en = englishById.get(p.id);
         const search = [p.plainTitle, plainTitle(en.title), p.state, stateName(p.state), stateShort(p.state), p.startCity, en.startCity, ...p.cities, ...en.cities, ...p.themes, ...p.themes.map(themeName), p.shortDescription]
           .join(' ').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
-        return `<li data-state="${p.stateSlug}" data-themes="${p.themes.map(slugify).join('|')}" data-days="${p.days}" data-price="${p.priceValue}" data-featured="${p.featured ? 1 : 0}" data-order="${i}" data-search="${esc(search)}">${card(p, i % 3)}</li>`;
+        return `<li data-state="${p.stateSlug}" data-themes="${p.themes.map(slugify).join('|')}" data-days="${p.days}" ${p.comingSoon ? 'data-soon' : `data-price="${p.priceValue}"`} data-featured="${p.featured ? 1 : 0}" data-order="${i}" data-search="${esc(search)}">${card(p, i % 3)}</li>`;
       }).join('');
 
       const body = render(tpl(path.join(TPL, 'tours.html')), Object.assign({}, listingBase, {
@@ -764,9 +789,10 @@ function build() {
     }
 
     /* ----- Collections: /states/{state}/ and /themes/{theme}/ ----- */
-    const collection = ({ path: cpath, name, eyebrow, stampText, titleHtmlStr, intro, image, heroChips, list, listTitleHtml, filterUrl, title, description }) => {
+    const collection = ({ path: cpath, name, eyebrow, stampText, titleHtmlStr, intro, image, heroChips, list, soonList, listTitleHtml, filterUrl, title, description }) => {
       const url = lp + cpath;
-      const listHtml = list.length ? gridOf(ordered(list)) : `
+      const shown = [...ordered(list), ...ordered(soonList)];
+      const listHtml = shown.length ? gridOf(shown) : `
       <div class="empty">${tpl(path.join(SVG_DIR, 'rangoli.svg'))}
         <h2>${t('coll.soonTitle')}</h2>
         <p>${esc(t('coll.soonText', { name }))}</p>
@@ -804,7 +830,7 @@ function build() {
         intro: t('coll.stateIntro', { packages: t('fmt.packages', { n: list.length }), state: sName, cities: citiesTxt }),
         image: list[0].coverImage,
         heroChips: cities.length ? `<div class="chip-row">${cities.map((c) => `<a class="chip chip--light" href="${lp}/tours/?q=${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</div>` : '',
-        list, listTitleHtml: t('coll.packagesIn', { state: esc(stateShort(s)) }),
+        list, soonList: soon.filter((p) => p.state === s), listTitleHtml: t('coll.packagesIn', { state: esc(stateShort(s)) }),
         filterUrl: `${lp}/tours/?state=${key}`,
         title: t('coll.stateMetaTitle', { state: sName, price: inr(minPrice(list)) }),
         description: t('coll.stateMetaDesc', { packages: t('fmt.packages', { n: list.length }), state: sName, cities: cities.length ? t('coll.covering', { list: cities.slice(0, 4).join(', ') }) : '' })
@@ -816,7 +842,7 @@ function build() {
       collection({
         path: `/themes/${key}/`, name: info.name, eyebrow: t('coll.themeEyebrow'), stampText: info.tile || info.name,
         titleHtmlStr: t('coll.toursTitle', { name: esc(info.name) }),
-        intro: info.intro, image: THEME_IMAGES[th] || site.defaultOgImage, list,
+        intro: info.intro, image: THEME_IMAGES[th] || site.defaultOgImage, list, soonList: soon.filter((p) => p.themes.includes(th)),
         listTitleHtml: t('coll.themeList', { theme: esc(info.name) }),
         filterUrl: `${lp}/tours/?theme=${key}`,
         title: t('coll.themeMetaTitle', { theme: info.name }),
@@ -879,6 +905,18 @@ function build() {
     '\n</urlset>\n');
   fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
+  /* ----- Cloudflare Pages redirects -----
+     Old links to "coming soon" trips (and states with nothing else) go to the tour list.
+     302, because the page comes back once the trip opens. */
+  const openStates = new Set(packagesBase.filter((p) => !p.comingSoon).map((p) => p.stateSlug));
+  const live = new Set(packagesBase.filter((p) => !p.comingSoon).flatMap((p) => [p.path, `/states/${p.stateSlug}/`]));
+  const closedPaths = [...new Set([...REMOVED_PATHS.filter((p) => !live.has(p)), ...packagesBase.filter((p) => p.comingSoon)
+    .flatMap((p) => [p.path, ...(openStates.has(p.stateSlug) ? [] : [`/states/${p.stateSlug}/`])])])];
+  fs.writeFileSync(path.join(DIST, '_redirects'), LANGS.flatMap((l) => closedPaths.flatMap((p) => [
+    `${l.prefix}${p.slice(0, -1)} ${l.prefix}/tours/ 302`,
+    `${l.prefix}${p} ${l.prefix}/tours/ 302`
+  ])).join('\n') + '\n');
+
   /* ----- Cloudflare Pages headers ----- */
   fs.writeFileSync(path.join(DIST, '_headers'), [
     '/*',
@@ -903,7 +941,7 @@ function build() {
   ].join('\n'));
 
   const ms = Date.now() - t0;
-  console.log(`✔ Built ${pages.length + LANGS.length} pages in ${LANGS.length} languages (${packagesBase.length} published packages${drafts ? `, ${drafts} draft(s) skipped` : ''}) in ${ms} ms → dist/`);
+  console.log(`✔ Built ${pages.length + LANGS.length} pages in ${LANGS.length} languages (${packagesBase.length} published packages${closedPaths.length ? `, ${packagesBase.filter((p) => p.comingSoon).length} coming soon` : ''}${drafts ? `, ${drafts} draft(s) skipped` : ''}) in ${ms} ms → dist/`);
   [...new Set(warnings)].forEach((w) => console.warn('  ⚠ ' + w));
 }
 
@@ -914,6 +952,9 @@ function serve(port) {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     let file = path.join(DIST, p);
     if (!file.startsWith(DIST)) { res.writeHead(403); return res.end(); }
+    const rules = path.join(DIST, '_redirects');
+    const rule = fs.existsSync(rules) && read(rules).split('\n').map((r) => r.split(' ')).find((r) => r[0] === p);
+    if (rule) { res.writeHead(Number(rule[2]), { Location: rule[1] }); return res.end(); }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
       if (!p.endsWith('/')) { res.writeHead(301, { Location: p + '/' }); return res.end(); }
       file = path.join(file, 'index.html');

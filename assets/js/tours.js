@@ -74,28 +74,29 @@
       if (!s.theme.some(function (t) { return themes.indexOf(t) > -1; })) return false;
     }
     if (s.days) { var r = range(s.days), days = Number(d.days); if (days < r[0] || days > r[1]) return false; }
-    if (s.budget) { var b = range(s.budget), price = Number(d.price); if (price < b[0] || price >= b[1]) return false; }
+    if (s.budget) { if ('soon' in d) return false; var b = range(s.budget), price = Number(d.price); if (price < b[0] || price >= b[1]) return false; }
     return true;
   }
   var sorters = {
     recommended: function (a, b) { return (b.dataset.featured - a.dataset.featured) || (a.dataset.order - b.dataset.order); },
-    'price-asc': function (a, b) { return a.dataset.price - b.dataset.price; },
-    'price-desc': function (a, b) { return b.dataset.price - a.dataset.price; },
+    'price-asc': function (a, b) { return (a.dataset.price || 0) - (b.dataset.price || 0); },
+    'price-desc': function (a, b) { return (b.dataset.price || 0) - (a.dataset.price || 0); },
     'days-asc': function (a, b) { return a.dataset.days - b.dataset.days; },
     'days-desc': function (a, b) { return b.dataset.days - a.dataset.days; }
   };
 
   function apply() {
     var s = state();
-    var shown = 0;
-    items.slice().sort(sorters[s.sort] || sorters.recommended).forEach(function (li) {
+    var shown = 0, visible = 0; // "coming soon" cards show last and are not counted as trips found
+    var by = sorters[s.sort] || sorters.recommended;
+    items.slice().sort(function (a, b) { return ('soon' in a.dataset) - ('soon' in b.dataset) || by(a, b); }).forEach(function (li) {
       var ok = matches(li, s);
       li.hidden = !ok;
-      if (ok) { shown++; li.querySelector('[data-reveal]') && li.querySelector('[data-reveal]').classList.add('is-in'); }
+      if (ok) { visible++; if (!('soon' in li.dataset)) shown++; li.querySelector('[data-reveal]') && li.querySelector('[data-reveal]').classList.add('is-in'); }
       list.appendChild(li);
     });
     $$('[data-count-label]').forEach(function (el) { el.textContent = shown; });
-    empty.hidden = shown > 0;
+    empty.hidden = visible > 0;
 
     // Active filter chips
     var chips = [];

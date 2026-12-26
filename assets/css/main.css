@@ -203,6 +203,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .stamp--lg span { padding: 7px 12px; }
 .badge { display: inline-flex; align-items: center; gap: .4em; padding: .35em .8em; border-radius: 999px; background: var(--orange-100); color: var(--navy); font-size: var(--fs-xs); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .badge--navy { background: var(--navy); color: var(--white); }
+.badge--orange { background: var(--orange); color: var(--navy); }
 .chip { display: inline-flex; align-items: center; min-height: 36px; padding: .3em .95em; border-radius: 999px; border: 1.5px solid var(--navy-200); font-size: var(--fs-sm); font-weight: 600; text-decoration: none; transition: transform .25s var(--ease); }
 .chip:hover { border-color: var(--orange); transform: translateY(-1px); }
 .on-navy .chip, .chip--light { border-color: rgba(255, 255, 255, .35); color: var(--white); }
@@ -348,6 +349,11 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .price__unit { font-size: var(--fs-xs); color: var(--ink-soft); font-weight: 600; }
 .pcard__go { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--orange); color: var(--navy); flex: none; transition: transform .45s var(--ease); }
 .pcard:hover .pcard__go { transform: rotate(-45deg); }
+/* Coming soon: same card, but it can't be opened */
+.pcard--soon .pcard__media img { filter: grayscale(.55); opacity: .75; }
+.pcard--soon:hover { transform: none; }
+.pcard--soon:hover::after { opacity: 0; }
+.pcard--soon:hover .pcard__media img { transform: none; }
 
 /* ---------- 11. Trip (package page) hero ---------- */
 .trip-hero {
@@ -829,7 +835,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .stat__num { font-family: var(--font-display); font-size: clamp(2.3rem, 1.8rem + 2.6vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
 .stat__num sup { color: var(--orange); font-size: .5em; vertical-align: top; position: relative; top: .15em; margin-left: 2px; }
 @media (min-width: 67.5em) {
-  .stats { grid-template-columns: repeat(4, 1fr); }
+  .stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
   .stat { border-bottom: 0; border-right: 1.5px dashed var(--navy-100); padding: 36px 24px; }
   .stat:last-child { border-right: 0; }
 }

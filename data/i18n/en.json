@@ -73,7 +73,8 @@
   "card": {
     "perPersonFrom": "Per person from",
     "perPerson": "Per person",
-    "bestseller": "Bestseller"
+    "bestseller": "Bestseller",
+    "comingSoon": "Coming soon"
   },
   "search": {
     "aria": "Find a tour",
@@ -91,11 +92,14 @@
   "home": {
     "metaTitle": "{brand} — India Tour Packages | {tagline}",
     "heroTitle": "See India, one <span class=\"accent\">journey</span> at a time.",
-    "heroLede": "Handpicked tour packages from Kashmir to Kerala, priced per person and planned personally with you on WhatsApp.",
+    "heroLede": "Handpicked yatras to India's great temples and holy cities, planned personally with you on WhatsApp.",
     "popular": "Popular:",
     "featuredEyebrow": "Featured journeys",
     "featuredTitle": "Trips our travellers <span class=\"accent\">love</span>",
-    "viewAll": "View all {n} tours",
+    "viewAll": {
+      "one": "View all tours",
+      "other": "View all {n} tours"
+    },
     "themesEyebrow": "Explore by theme",
     "themesTitle": "What kind of trip is <span class=\"accent\">calling</span> you?",
     "statesEyebrow": "Browse by state",
@@ -204,14 +208,23 @@
     "mf": "{people} (Male {m}, Female {f})"
   },
   "tours": {
-    "metaTitle": "India Tour Packages — {n} Handpicked Trips | {brand}",
-    "metaDesc": "Browse {n} India tour packages across {s} states — pilgrimages, honeymoons, hill stations and family holidays. Filter by budget and duration.",
+    "metaTitle": {
+      "one": "India Tour Packages | {brand}",
+      "other": "India Tour Packages — {n} Handpicked Trips | {brand}"
+    },
+    "metaDesc": {
+      "one": "See our India tour packages with per-person prices and day-by-day plans. More pilgrimages, hill stations and family holidays are coming soon.",
+      "other": "Browse {n} India tour packages across {s} states — pilgrimages, honeymoons, hill stations and family holidays. Filter by budget and duration."
+    },
     "listName": "India tour packages",
     "crumb": "Tour packages",
     "eyebrow": "All journeys",
     "title": "Tour packages across <span class=\"accent\">India</span>",
-    "lede": "{n} handpicked trips across {s} states. Filter by theme, budget or trip length, then plan the details with us on WhatsApp.",
-    "searchPlaceholder": "Search Kashmir, temples, houseboat…",
+    "lede": {
+      "one": "One trip is open for booking now, and more are coming soon. Plan the details with us on WhatsApp.",
+      "other": "{n} handpicked trips across {s} states. Filter by theme, budget or trip length, then plan the details with us on WhatsApp."
+    },
+    "searchPlaceholder": "Search Girnar, Kashi, Puri…",
     "searchAria": "Search tours",
     "filters": "Filters",
     "closeFilters": "Close filters",
@@ -223,8 +236,8 @@
     "under15": "Under ₹15,000",
     "clearAll": "Clear all filters",
     "clear": "Clear",
-    "show": "Show {count} trips",
-    "found": "{count} trips found",
+    "show": "Show trips ({count})",
+    "found": "Trips found: {count}",
     "sortBy": "Sort by",
     "sortRecommended": "Recommended",
     "sortPriceAsc": "Price: low to high",
