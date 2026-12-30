@@ -92,6 +92,12 @@
     "submit": "टूर खोजें"
   },
   "home": {
+    "instaEyebrow": "Instagram पर",
+    "instaTitle": "हमारे <span class=\"accent\">Instagram</span> से",
+    "instaLede": "नई यात्राएँ, ऑफ़र और सफ़र के पल। पोस्ट देखने के लिए पोस्टर पर टैप करें।",
+    "instaFollow": "Instagram पर फ़ॉलो करें",
+    "instaOpens": "(Instagram खुलेगा)",
+    "instaAlt": {"trio": "गिरनार, सोमनाथ और द्वारका यात्रा, 6 दिन 5 रातें", "dwarka": "द्वारका यात्रा का पोस्टर", "somnath": "सोमनाथ यात्रा का पोस्टर", "girnar": "गिरनार यात्रा का पोस्टर", "gujarat": "बस से गुजरात यात्रा का पोस्टर", "intro": "यात्रा टूर्स के परिचय का पोस्टर"},
     "metaTitle": "{brand} — भारत के टूर पैकेज | {tagline}",
     "heroTitle": "<span class=\"accent\">सफ़र</span> एक,<br>कहानियाँ अनेक",
     "heroLede": "भारत के प्रसिद्ध मंदिरों और तीर्थों की चुनिंदा यात्राएँ, WhatsApp पर आपके साथ व्यक्तिगत रूप से प्लान की गईं।",
@@ -330,7 +336,7 @@
       "description": "{brand} टूर पैकेज के लिए रद्दीकरण और रिफ़ंड नीति।"
     },
     "legalNotice": "यह नीति अभी अंग्रेज़ी में उपलब्ध है। कोई सवाल हो तो हमें WhatsApp करें।",
-    "aboutImageAlt": "{brand} टूर पर घाटी का नज़ारा"
+    "aboutImageAlt": "किलों, मंदिरों और {brand} बस वाला पोस्टर"
   },
   "e404": {
     "metaTitle": "पेज नहीं मिला | {brand}",

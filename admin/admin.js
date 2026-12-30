@@ -1014,7 +1014,7 @@
       inp('socials.instagram', 'Instagram URL', { type: 'url', ph: 'https://instagram.com/…' }) + inp('socials.facebook', 'Facebook URL', { type: 'url', ph: 'https://facebook.com/…' }) + inp('socials.youtube', 'YouTube URL', { type: 'url', ph: 'https://youtube.com/@…' }) +
       '</section>' +
       '<section class="panel"><div class="panel__head"><h2>Home page numbers</h2></div><div class="grid2">' +
-      inp('stats.travellers', 'Happy travellers', { num: true, type: 'number' }) + inp('stats.yearsPlanning', 'Years planning trips', { num: true, type: 'number' }) + '</div></section>' +
+      inp('stats.travellers', 'Happy travellers (0 = hidden)', { num: true, type: 'number' }) + inp('stats.yearsPlanning', 'Years planning trips (0 = hidden)', { num: true, type: 'number' }) + '</div></section>' +
       '<section class="panel"><div class="panel__head"><div><h2>Testimonials</h2><p>Only publish genuine reviews, with permission.</p></div><button class="btn btn--ghost btn--sm" type="button" data-action="t-add">' + icon('a-plus') + ' Add</button></div><ul class="repeat" id="rep-t"></ul></section>' +
       '<section class="panel"><div class="panel__head"><h2>FAQs</h2><button class="btn btn--ghost btn--sm" type="button" data-action="q-add">' + icon('a-plus') + ' Add</button></div><ul class="repeat" id="rep-q"></ul></section>' +
       '<section class="panel"><div class="panel__head"><div><h2>Offer popup</h2><p>A popup that appears once per visit to promote one trip (for example a Diwali offer). It shows the trip’s price and sale price, and hides itself automatically after the end date. The popup text is in data/i18n under “promo”.</p></div></div>' +

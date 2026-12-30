@@ -1297,3 +1297,16 @@ html:not(.menu-open) .hero-light .site-header:not(.is-scrolled) .logo__img--ligh
 .refer-terms strong { color: var(--navy); }
 .planner__ref, .planner__total { grid-column: 1 / -1; }
 @media (min-width: 47.5em) and (max-width: 67.49em) { .reward { padding-inline: 18px; } .reward__big { font-size: 1.45rem; } }
+
+/* ---------- Instagram posters (home) ---------- */
+.insta { display: grid; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 16px; scroll-padding-inline: var(--gutter); list-style: none; }
+.insta::-webkit-scrollbar { display: none; }
+.insta > li { scroll-snap-align: start; }
+.insta__post { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--navy-100); box-shadow: 0 8px 22px rgba(11, 45, 80, .14); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.insta__post img { width: 100%; height: 100%; object-fit: cover; }
+.insta__post:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(11, 45, 80, .22); }
+.insta__badge { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--white); color: var(--navy); }
+.insta__badge .icon { width: 18px; height: 18px; }
+@media (min-width: 47.5em) { .insta { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; overflow: visible; margin: 0; padding: 0; } }
+@media (min-width: 67.5em) { .insta { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; } }
+.polaroid__photo--poster { aspect-ratio: 4 / 5; }

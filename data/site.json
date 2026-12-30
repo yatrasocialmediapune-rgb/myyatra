@@ -16,7 +16,7 @@
   },
   "hours": "Mon–Sat, 10:00 am – 7:00 pm",
   "socials": {
-    "instagram": "",
+    "instagram": "https://www.instagram.com/yatratours.official/",
     "facebook": "",
     "youtube": ""
   },
@@ -24,8 +24,8 @@
   "heroImage": "images/hero-temple-coast.svg",
   "whatsappGreeting": "Hi My Yatra! I'd like help planning a trip.",
   "stats": {
-    "travellers": 1200,
-    "yearsPlanning": 5
+    "travellers": 0,
+    "yearsPlanning": 0
   },
   "testimonials": [
     {
@@ -212,6 +212,38 @@
       "Dwarka"
     ]
   },
+  "instagramPosts": [
+    {
+      "key": "trio",
+      "image": "images/insta-trio.webp",
+      "url": "https://www.instagram.com/yatratours.official/p/DhSNgkMJwOP/"
+    },
+    {
+      "key": "dwarka",
+      "image": "images/insta-dwarka.webp",
+      "url": "https://www.instagram.com/yatratours.official/p/DheibwTpxIx/"
+    },
+    {
+      "key": "somnath",
+      "image": "images/insta-somnath.webp",
+      "url": "https://www.instagram.com/yatratours.official/p/DhaUnDRpSPj/"
+    },
+    {
+      "key": "girnar",
+      "image": "images/insta-girnar.webp",
+      "url": "https://www.instagram.com/yatratours.official/p/DhaUOxspU4Y/"
+    },
+    {
+      "key": "gujarat",
+      "image": "images/insta-gujarat.webp",
+      "url": "https://www.instagram.com/yatratours.official/p/DheinmSJPbg/"
+    },
+    {
+      "key": "intro",
+      "image": "images/insta-intro.webp",
+      "url": "https://www.instagram.com/yatratours.official/p/DhP8ryOl9Hq/"
+    }
+  ],
   "referral": {
     "endpoint": "https://script.google.com/macros/s/AKfycbzSV0O3iGTeuTFubeLxRw435LawCq7rCyev_ofvKra94ymYBbJ-dIfXCc2PW5o6LZtH/exec"
   }

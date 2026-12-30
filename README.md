@@ -258,7 +258,7 @@ Edit `data/packages.json`, then commit and push. Each package looks like this:
 ## Before you launch: checklist
 
 - [ ] **Testimonials** in `site.json` are marked `"sample": true`. Replace them with **real reviews** (with permission) or delete them. Never publish invented reviews.
-- [ ] **Home page numbers** (`stats.travellers`, `stats.yearsPlanning`) reflect reality.
+- [ ] **Home page numbers** (`stats.travellers`, `stats.yearsPlanning`) reflect reality (0 hides a number).
 - [ ] **Policy pages** (`templates/pages/en/privacy-policy.html`, `terms.html`, `cancellation-refund.html`) are reviewed. The cancellation percentages are examples only.
 - [ ] **About page** story: replace the placeholder callout in `templates/pages/about.html`.
 - [ ] **Social preview image:** WhatsApp, Facebook and others don't display SVG. Add a 1200×630 JPG or PNG (e.g. `images/og-default.jpg`) and set `defaultOgImage` in `site.json`. Package pages use their cover image, so use real JPG/WebP photos there.

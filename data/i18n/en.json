@@ -92,6 +92,12 @@
     "submit": "Find trips"
   },
   "home": {
+    "instaEyebrow": "On Instagram",
+    "instaTitle": "Fresh from our <span class=\"accent\">Instagram</span>",
+    "instaLede": "New yatras, offers and travel moments. Tap a poster to open the post.",
+    "instaFollow": "Follow us on Instagram",
+    "instaOpens": "(opens Instagram)",
+    "instaAlt": {"trio": "Girnar, Somnath and Dwarka yatra, 6 days and 5 nights", "dwarka": "Dwarka yatra poster", "somnath": "Somnath yatra poster", "girnar": "Girnar yatra poster", "gujarat": "Journey through Gujarat by bus poster", "intro": "Yatra Tours introduction poster"},
     "metaTitle": "{brand} — India Tour Packages | {tagline}",
     "heroTitle": "One <span class=\"accent\">journey</span>,<br>many stories",
     "heroLede": "Handpicked yatras to India's great temples and holy cities, planned personally with you on WhatsApp.",
@@ -330,7 +336,7 @@
       "description": "Cancellation and refund policy for {brand} tour packages."
     },
     "legalNotice": "",
-    "aboutImageAlt": "Valley view on a {brand} trip"
+    "aboutImageAlt": "Illustrated poster of forts, temples and a {brand} bus"
   },
   "e404": {
     "metaTitle": "Page not found | {brand}",

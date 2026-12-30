@@ -98,6 +98,7 @@
   </div>
 </section>
 
+{{{instagramSection}}}
 <section class="section section--navy section--cv on-navy" aria-labelledby="reviews-title">
   <div class="container">
     <div class="section-head section-head--center">
@@ -108,17 +109,9 @@
   </div>
 </section>
 
-<section class="section section--cv" aria-label="{{t.home.statsAria}}">
-  <div class="container">
-    <div class="stats" data-reveal>
-      {{{countStats}}}
-      <div class="stat"><span class="stat__num"><span data-counter="{{site.stats.travellers}}">{{travellersFormatted}}</span><sup>+</sup></span><span class="meta">{{t.home.statTravellers}}</span></div>
-      <div class="stat"><span class="stat__num"><span data-counter="{{site.stats.yearsPlanning}}">{{site.stats.yearsPlanning}}</span><sup>{{t.home.statYrs}}</sup></span><span class="meta">{{t.home.statYears}}</span></div>
-    </div>
-  </div>
-</section>
+{{{statsSection}}}
 
-<section class="section section--cv" style="padding-top:0">
+<section class="section section--cv"{{{ctaPad}}}>
   <div class="container">
     <div class="cta-band" data-reveal>
       {{svg rangoli}}

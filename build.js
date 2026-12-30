@@ -740,6 +740,12 @@ function build() {
       // One or two open trips would make these two numbers look odd, so they wait until there are three.
       const countStats = packages.length < 3 ? '' : [[packages.length, '<sup>+</sup>', 'home.statPackages'], [states.length, '', 'home.statStates']]
         .map(([n, sup, key]) => `<div class="stat"><span class="stat__num"><span data-counter="${n}">${n}</span>${sup}</span><span class="meta">${esc(t(key))}</span></div>`).join('');
+      // Travellers and years come from site.json → stats; 0 hides them.
+      const statNum = (n, sup, key) => (Number(n) > 0 ? `<div class="stat"><span class="stat__num"><span data-counter="${Number(n)}">${Number(n).toLocaleString('en-IN')}</span><sup>${esc(sup)}</sup></span><span class="meta">${esc(t(key))}</span></div>` : '');
+      const stats = countStats + statNum(site.stats?.travellers, '+', 'home.statTravellers') + statNum(site.stats?.yearsPlanning, t('home.statYrs'), 'home.statYears');
+      const statsSection = stats && `<section class="section section--cv" aria-label="${esc(t('home.statsAria'))}">
+  <div class="container"><div class="stats" data-reveal>${stats}</div></div>
+</section>`;
       const indiaMap = `<svg viewBox="0 0 600 540" role="group" aria-label="${esc(t('home.mapAria'))}">${routes}${tiles}</svg>`;
 
       const testimonials = (siteL.testimonials || []).map((x, i) => `
@@ -750,14 +756,33 @@ function build() {
         <footer><strong>${esc(x.name)}${x.city ? `, ${esc(x.city)}` : ''}</strong><span class="stars" aria-label="${esc(t('a11y.fiveStars'))}">${'<svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>'.repeat(5)}</span></footer>
       </figure></li>`).join('');
 
+      /* Instagram posters (site.json → instagramPosts). They are our own copies, so nothing loads from Instagram itself. */
+      const instaPosts = (site.instagramPosts || []).filter((x) => x.image && x.url);
+      const instagramSection = !instaPosts.length || !site.socials?.instagram ? '' : `<section class="section section--tint section--cv" aria-labelledby="insta-title">
+  <div class="container">
+    <div class="section-head-row">
+      <div class="section-head">
+        <p class="eyebrow">${esc(t('home.instaEyebrow'))}</p>
+        <h2 class="h2" id="insta-title">${t('home.instaTitle')}</h2>
+        <p class="lede">${esc(t('home.instaLede'))}</p>
+      </div>
+      <a class="btn btn--outline" href="${esc(site.socials.instagram)}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-instagram"/></svg> ${esc(t('home.instaFollow'))}</a>
+    </div>
+    <ul class="insta" role="list">${instaPosts.map((x) => `<li><a class="insta__post" href="${esc(x.url)}" target="_blank" rel="noopener">${img(x.image, `${d.home.instaAlt[x.key] || site.name} ${t('home.instaOpens')}`, { sizes: '(min-width: 1080px) 200px, (min-width: 760px) 31vw, 66vw' })}<span class="insta__badge" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg></span></a></li>`).join('')}</ul>
+  </div>
+</section>
+`;
+
       const body = render(tpl(path.join(TPL, 'home.html')), Object.assign({}, listingBase, {
+        instagramSection,
         heroImage: sceneSvg(site.heroImage) || img(site.heroImage || site.defaultOgImage, '', { priority: true }),
         themeOptions: usedThemes.map((th) => `<option value="${slugify(th)}">${esc(themeName(th))}</option>`).join(''),
         popularLinks,
         viewAll: t('home.viewAll', { n: packages.length }),
         featuredCards: featuredList.map((p, i) => card(p, i)).join(''),
-        themeTiles, stateStamps, indiaMap, testimonials, countStats,
-        travellersFormatted: Number(site.stats?.travellers || 0).toLocaleString('en-IN')
+        themeTiles, stateStamps, indiaMap, testimonials,
+        statsSection,
+        ctaPad: statsSection ? ' style="padding-top:0"' : ''
       }), 'home');
 
       const sameAs = Object.values(site.socials || {}).filter(Boolean);
@@ -901,7 +926,7 @@ function build() {
       const faqHtml = (siteL.faqs || []).map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}<span class="plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div><p>${esc(f.a)}</p></div></details>`).join('');
       const ctx = Object.assign({}, listingBase, {
         faqHtml,
-        aboutImage: img('images/kashmir-pahalgam.svg', t('pages.aboutImageAlt'), { sizes: '(min-width: 1080px) 460px, 90vw' }),
+        aboutImage: img('images/insta-intro.webp', t('pages.aboutImageAlt'), { sizes: '(min-width: 1080px) 460px, 90vw' }),
         updatedDate: new Date(pg.updated || site.policiesUpdated || '2026-10-15').toLocaleDateString(bodyLang.locale, { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' })
       });
       const body = render(tpl(path.join(TPL, 'page.html')), Object.assign({}, ctx, {
