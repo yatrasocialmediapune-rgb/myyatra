@@ -774,7 +774,7 @@ function build() {
         title: t('home.metaTitle'),
         description: siteL.description,
         canonical: abs(home),
-        bodyClass: 'has-hero',
+        bodyClass: 'has-hero hero-light',
         jsonld,
         content: body
       }));
