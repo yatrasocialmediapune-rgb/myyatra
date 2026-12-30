@@ -185,6 +185,14 @@ function img(src, alt, { sizes = '100vw', priority = false, cls = '' } = {}) {
   return `<img${cls ? ` class="${cls}"` : ''} src="/${esc(rel)}"${srcset} width="${dim.w}" height="${dim.h}" alt="${esc(alt)}"${load} decoding="async">`;
 }
 
+/* Animated artwork (an SVG marked data-scene) goes straight into the page, so main.css can move its parts. */
+function sceneSvg(src) {
+  const file = path.join(ROOT, String(src || '').replace(/^\/+/, ''));
+  if (!/\.svg$/i.test(file) || !fs.existsSync(file)) return '';
+  const svg = fs.readFileSync(file, 'utf8');
+  return /<svg [^>]*data-scene/.test(svg) ? svg.replace('<svg ', '<svg class="scene" aria-hidden="true" focusable="false" ') : '';
+}
+
 /* ---------- Load & validate data ---------- */
 function loadData() {
   const site = readJSON(path.join(ROOT, 'data', 'site.json'));
@@ -742,7 +750,7 @@ function build() {
       </figure></li>`).join('');
 
       const body = render(tpl(path.join(TPL, 'home.html')), Object.assign({}, listingBase, {
-        heroImage: img(site.heroImage || site.defaultOgImage, '', { priority: true }),
+        heroImage: sceneSvg(site.heroImage) || img(site.heroImage || site.defaultOgImage, '', { priority: true }),
         themeOptions: usedThemes.map((th) => `<option value="${slugify(th)}">${esc(themeName(th))}</option>`).join(''),
         popularLinks,
         viewAll: t('home.viewAll', { n: packages.length }),

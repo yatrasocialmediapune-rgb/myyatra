@@ -368,4 +368,13 @@
       document.body.classList.toggle('bottombar-on', past);
     }, { rootMargin: '-35% 0px 0px 0px' }).observe(tripHero);
   } else if (bar) { bar.classList.add('is-visible'); document.body.classList.add('bottombar-on'); }
+
+  /* ---------- Home hero: rest the moving scene while it is off screen ---------- */
+  var scene = $('.scene');
+  if (scene && 'IntersectionObserver' in window) {
+    var sceneHero = scene.closest('.hero');
+    new IntersectionObserver(function (entries) {
+      sceneHero.classList.toggle('is-away', !entries[entries.length - 1].isIntersecting);
+    }).observe(sceneHero);
+  }
 })();

@@ -1205,3 +1205,48 @@ html:not(.menu-open) .hero-light .site-header:not(.is-scrolled) .logo__img--dark
 html:not(.menu-open) .hero-light .site-header:not(.is-scrolled) .logo__img--light { display: none; }
 @media (max-width: 47.49em) { .hero-light .hero__media img { object-position: 84% 100%; opacity: .3; } }
 @media (min-width: 47.5em) and (max-width: 67.49em) { .hero-light .hero__lede { max-width: 34ch; } }
+
+/* Birds crossing the home hero sky. Only transform/opacity move, so phones stay smooth;
+   with reduced motion they simply rest in the sky. */
+.hero__birds { position: absolute; inset: 0; pointer-events: none; }
+.flock { position: absolute; width: 150px; height: 56px; }
+.flock svg { position: absolute; overflow: visible; fill: none; stroke: var(--navy); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.flock--a { left: 0; top: calc(var(--header-h) + 8px); transform: translateX(62vw); }
+.flock--b { display: none; left: 0; top: 34%; transform: translateX(86vw); }
+@media (min-width: 67.5em) { .flock--b { display: block; } }
+@media (max-width: 47.49em) { .flock--a { opacity: .45; transform: translateX(50vw) scale(.8); } }
+@media (prefers-reduced-motion: no-preference) {
+  .flock--a { animation: fly-a 26s linear -7s infinite; }
+  .flock--b { animation: fly-b 22s linear -6s infinite; }
+  .flock svg { transform-origin: 50% 80%; animation: flap .95s ease-in-out var(--d, 0s) infinite alternate; }
+  @media (max-width: 47.49em) { .flock--a { animation: fly-a-small 17s linear -5s infinite; } }
+}
+@keyframes fly-a { 0% { transform: translate(-160px, 18px); } 30% { transform: translate(28vw, 0); } 65% { transform: translate(66vw, 14px); } 100% { transform: translate(104vw, -14px); } }
+@keyframes fly-a-small { 0% { transform: translate(-160px, 6px) scale(.8); } 50% { transform: translate(35vw, -2px) scale(.8); } 100% { transform: translate(108vw, 4px) scale(.8); } }
+@keyframes fly-b { 0% { transform: translate(56vw, 34px); opacity: 0; } 14% { opacity: 1; } 55% { transform: translate(80vw, 6px); } 100% { transform: translate(104vw, -24px); opacity: 1; } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(.25); } }
+
+/* Living scene: the picture fills the hero like object-fit: cover, and its parts move gently. */
+.hero-light .hero__media { container-type: size; overflow: hidden; --px: .8; --py: .6; }
+.scene { position: absolute; --w: max(100cqw, 177.78cqh); width: var(--w); height: calc(var(--w) * .5625); max-width: none;
+  left: calc((100cqw - var(--w)) * var(--px)); top: calc((100cqh - var(--w) * .5625) * var(--py)); }
+@media (max-width: 47.49em) { .hero-light .hero__media { --px: .84; --py: 1; } .scene { opacity: .3; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-cloud--1 { animation: sc-drift 34s ease-in-out infinite alternate; }
+  .sc-cloud--2 { animation: sc-drift 46s ease-in-out -12s infinite alternate-reverse; }
+  .sc-cloud--3 { animation: sc-drift 40s ease-in-out -20s infinite alternate; }
+  .sc-boat--1 { animation: sc-sail 30s ease-in-out infinite alternate, sc-bob 3.6s ease-in-out infinite alternate; }
+  .sc-boat--2 { animation: sc-sail 38s ease-in-out -14s infinite alternate-reverse, sc-bob 3s ease-in-out -1s infinite alternate; }
+  .sc-flag { transform-box: fill-box; transform-origin: 0 50%; animation: sc-wave 1.3s ease-in-out infinite alternate; }
+  .sc-glow { transform-box: fill-box; transform-origin: center; animation: sc-glow 5s ease-in-out infinite alternate; }
+  .sc-water--1 { animation: sc-water 5s ease-in-out infinite alternate; }
+  .sc-water--2 { animation: sc-water 6.5s ease-in-out -3s infinite alternate-reverse; }
+  .sc-water--3 { animation: sc-water 8s ease-in-out -5s infinite alternate; }
+}
+.hero.is-away * { animation-play-state: paused !important; } /* off screen: stop, saves battery */
+@keyframes sc-drift { from { transform: translateX(-60px); } to { transform: translateX(110px); } }
+@keyframes sc-sail { from { translate: -70px 0; } to { translate: 90px 0; } }
+@keyframes sc-bob { from { transform: translateY(-3px) rotate(-3deg); } to { transform: translateY(4px) rotate(3deg); } }
+@keyframes sc-wave { from { transform: skewY(-7deg) scaleX(1); } to { transform: skewY(8deg) scaleX(.86); } }
+@keyframes sc-glow { from { transform: scale(.94); } to { transform: scale(1.12); } }
+@keyframes sc-water { from { transform: translateX(-26px); opacity: .55; } to { transform: translateX(26px); opacity: 1; } }
