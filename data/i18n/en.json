@@ -433,17 +433,21 @@
     "refSave": "My {brand} referral code: *{code}*\nShare this link with friends: {url}"
   },
   "promo": {
-    "eyebrow": "Diwali special offer",
-    "badge": "Diwali offer",
-    "text": "Celebrate this Diwali with darshan at Girnar, Somnath and Dwarka — at a special festive price.",
+    "line": "Three sacred places, one unforgettable yatra",
+    "from": "From {city}",
+    "stay": "Stay included",
+    "perPerson": "per person",
     "book": "Book on WhatsApp",
     "view": "View trip details",
     "later": "Maybe later",
-    "close": "Close offer",
-    "perPerson": "per person",
-    "wa": "Hi {brand}! I would like to book the Diwali offer: {title}.",
-    "passTitle": "Diwali Yatra Pass",
-    "priceLabel": "Diwali price · per person"
+    "close": "Close",
+    "stopsAria": "Stops on this yatra",
+    "wa": "Hi {brand}! I'd like to know more about this yatra: {title}.",
+    "stops": {
+      "Girnar": "Darshan of Guru Dattatreya's padukas",
+      "Somnath": "The Jyotirlinga beside the sea",
+      "Dwarka": "Dwarkadhish, in Lord Krishna's city"
+    }
   },
   "refer": {
     "nav": "Refer & Earn",

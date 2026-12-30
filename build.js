@@ -432,55 +432,43 @@ function build() {
       jsStrings: JSON.stringify(d.js || {}).replace(/</g, '\\u003c')
     };
 
-    /* ----- Festive offer popup (site.json → promo), styled as a "yatra pass" ticket.
-       Hidden by main.js after promo.until. promo.to / promo.via pick which of the trip's
-       cities (English names) appear as the destination and the "via" line. ----- */
+    /* ----- Trip popup (site.json → promo): the stops' pictures change by themselves, or on a tap.
+       promo.stops pairs one of the trip's cities (English name) with a picture. Another trip picked
+       in the admin panel has no matching stops, so it shows its cover picture. promo.until hides it. ----- */
     base.promoHtml = '';
     const promo = site.promo || {};
     const promoPkg = promo.enabled && packages.find((p) => p.id === promo.packageId);
     if (promoPkg && (!promo.until || promo.until >= today)) {
-      const waPromo = wa(t('promo.wa', { title: promoPkg.plainTitle }) + '\n' + abs(promoPkg.url));
+      const waPromo = wa(t('promo.wa', { title: promoPkg.plainTitle }));
       const enCities = (packagesBase.find((p) => p.id === promoPkg.id) || {}).cities || [];
-      const cityL = (en) => { const i = enCities.indexOf(en); return i > -1 && promoPkg.cities[i] ? promoPkg.cities[i] : en; };
-      const toCity = promo.to ? cityL(promo.to) : promoPkg.cities[promoPkg.cities.length - 1] || stateShort(promoPkg.state);
-      const via = (promo.via || []).map(cityL);
-      base.promoHtml = `<dialog class="promo" id="promo" aria-labelledby="promo-title" data-promo data-until="${esc(promo.until || '')}" data-key="${esc(promo.packageId + ':' + (promo.until || ''))}" data-skip="${esc(promoPkg.path)}">
-    <div class="pass">
-      <div class="pass__top">
-        <svg class="pass__lanterns" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 0v34M86 0v18" stroke="#FBC27A" stroke-width="1.5"/><circle cx="30" cy="52" r="26" fill="#F7941D" opacity=".2"/><path d="M30 34l14 18-14 18-14-18z" fill="#F7941D"/><path d="M30 41l8 11-8 11-8-11z" fill="#FEF0DE"/><path d="M24 70v10M30 70v14M36 70v10" stroke="#F7941D" stroke-width="2" stroke-linecap="round"/><circle cx="86" cy="32" r="20" fill="#F7941D" opacity=".2"/><path d="M86 18l11 14-11 14-11-14z" fill="#F7941D"/><path d="M86 24l6 8-6 8-6-8z" fill="#FEF0DE"/><path d="M82 46v8M86 46v11M90 46v8" stroke="#F7941D" stroke-width="2" stroke-linecap="round"/></svg>
-        <div class="pass__head">
-          <span class="pass__label"><svg class="icon"><use href="#i-diya"/></svg>${esc(t('promo.passTitle'))}</span>
-          <button class="pass__close" type="button" data-promo-close aria-label="${esc(t('promo.close'))}"><svg class="icon"><use href="#i-x"/></svg></button>
-        </div>
-        <h2 class="pass__trip" id="promo-title">${titleHtml(promoPkg.title)}</h2>
-        <div class="pass__route">
-          <div class="pass__city"><span>${esc(t('pkg.from'))}</span><strong>${esc(promoPkg.startCity)}</strong></div>
-          <div class="pass__path" aria-hidden="true"><svg class="icon"><use href="#i-diya"/></svg></div>
-          <div class="pass__city pass__city--to"><span>${esc(t('pkg.to'))}</span><strong>${esc(toCity)}</strong></div>
-        </div>
-        ${via.length ? `<p class="pass__via">${esc(via.join(' · '))}</p>` : ''}
-        <div class="pass__fields">
-          <div><span>${esc(t('pkg.duration'))}</span><strong>${esc(nd(promoPkg, 'fmt.ndShort'))}</strong></div>
-          <div><span>${esc(t('pkg.travellers'))}</span><strong>${esc(t('fmt.min', { n: promoPkg.minPeople }))}</strong></div>
-          <div><span>${esc(t('pkg.meals'))}</span><strong>${esc(String(promoPkg.mealPlan || '—').split(/\s[(+]/)[0])}</strong></div>
-        </div>
+      const stops = (promo.stops || []).filter((s) => enCities.includes(s.city) && s.image)
+        .map((s) => ({ image: s.image, name: promoPkg.cities[enCities.indexOf(s.city)] || s.city, note: (d.promo.stops || {})[s.city] || '' }));
+      const slides = stops.length ? stops : [{ image: promoPkg.coverImage, name: '', note: '' }];
+      // Marigold petals that fall once when the popup opens
+      const petals = Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37 + 5) % 97}%;--d:${((i * 53) % 24) / 10}s;--t:${3 + ((i * 29) % 16) / 10}s;--s:${9 + (i * 5) % 8}px;--r:${(i * 71) % 360}deg"></i>`).join('');
+      const perks = [['clock', nd(promoPkg)], ['pin', t('promo.from', { city: promoPkg.startCity })], ['meal', String(promoPkg.mealPlan || '').split(/\s[(+]/)[0]], ['check', t('promo.stay')]].filter(([, x]) => x);
+      base.promoHtml = `<dialog class="promo" id="promo" aria-labelledby="promo-title" data-promo data-until="${esc(promo.until || '')}" data-key="${esc('yatra:' + promo.packageId + ':' + (promo.until || ''))}" data-skip="${esc(promoPkg.path)}">
+    <div class="yp">
+      <button class="yp__close" type="button" data-promo-close aria-label="${esc(t('promo.close'))}"><svg class="icon"><use href="#i-x"/></svg></button>
+      <div class="yp__show">
+        ${slides.map((s, i) => `<figure class="yp__slide${i ? '' : ' is-on'}" data-promo-slide>${img(s.image, '', { sizes: '(min-width: 760px) 420px, 94vw' })}${s.name ? `<figcaption><strong>${esc(s.name)}</strong><span>${esc(s.note)}</span></figcaption>` : ''}</figure>`).join('')}
       </div>
-      <div class="pass__perf" aria-hidden="true"></div>
-      <div class="pass__stub">
-        <div class="pass__price">
-          <div>
-            <span class="pass__price-label">${esc(t('promo.priceLabel'))}</span>
-            <span class="pass__amounts">${promoPkg.priceWas ? `<s>${promoPkg.priceWas}</s>` : ''}<strong>${promoPkg.priceNow}</strong></span>
-          </div>
-          ${promoPkg.saveAmount ? `<span class="pass__save">${esc(t('fmt.save', { amount: promoPkg.saveAmount }))}</span>` : ''}
+      <div class="yp__body">
+        ${stops.length > 1 ? `<div class="yp__stops" role="group" aria-label="${esc(t('promo.stopsAria'))}">${stops.map((s, i) => `<button type="button" data-promo-stop aria-pressed="${!i}"><i aria-hidden="true"></i>${esc(s.name)}</button>`).join('')}</div>` : ''}
+        <p class="yp__line">${esc(t('promo.line'))}</p>
+        <h2 class="yp__title" id="promo-title">${titleHtml(promoPkg.title.replace(/ ([–-]) /g, '\u00a0$1 '))}</h2>
+        <ul class="yp__perks" role="list">${perks.map(([ic, x]) => `<li><svg class="icon" aria-hidden="true"><use href="#i-${ic}"/></svg>${esc(x)}</li>`).join('')}</ul>
+        <div class="yp__price">
+          <p>${promoPkg.priceWas ? `<s>${promoPkg.priceWas}</s> ` : ''}<strong>${promoPkg.priceNow}</strong> <span>${esc(t('promo.perPerson'))}</span></p>
+          ${promoPkg.saveAmount ? `<span class="yp__save">${esc(t('fmt.save', { amount: promoPkg.saveAmount }))}</span>` : ''}
         </div>
-        <a class="btn btn--primary btn--lg btn--block" href="${esc(waPromo)}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg> ${esc(t('promo.book'))}</a>
-        <div class="pass__links">
+        <a class="btn btn--primary btn--lg btn--block yp__book" href="${esc(waPromo)}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg> ${esc(t('promo.book'))}</a>
+        <div class="yp__links">
           <a href="${promoPkg.url}">${esc(t('promo.view'))} <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a>
           <button type="button" data-promo-close>${esc(t('promo.later'))}</button>
         </div>
-        <div class="barcode pass__barcode" aria-hidden="true"></div>
       </div>
+      <div class="yp__petals" aria-hidden="true">${petals}</div>
     </div>
   </dialog>`;
     }

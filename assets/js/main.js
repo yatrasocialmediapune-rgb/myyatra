@@ -326,7 +326,7 @@
     sync();
   }
 
-  /* ---------- Festive offer popup: once per visit, not on the offer's own page, off after the end date ---------- */
+  /* ---------- Trip popup: once per visit, not on that trip's own page, off after the end date ---------- */
   var promo = $('[data-promo]');
   if (promo && typeof promo.showModal === 'function') {
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -340,10 +340,26 @@
     var closePromo = function () { if (promo.open) promo.close(); };
     $$('[data-promo-close]', promo).forEach(function (b) { b.addEventListener('click', closePromo); });
     promo.addEventListener('click', function (e) { if (e.target === promo) closePromo(); }); // backdrop
+    // Pictures change one stop at a time for two rounds; a tap on a stop takes over.
+    var slides = $$('[data-promo-slide]', promo), stopBtns = $$('[data-promo-stop]', promo), slideAt = 0, slideTimer;
+    var showSlide = function (i) {
+      slideAt = i;
+      slides.forEach(function (s, n) { s.classList.toggle('is-on', n === i); });
+      stopBtns.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)); });
+    };
+    stopBtns.forEach(function (b, n) { b.addEventListener('click', function () { clearInterval(slideTimer); showSlide(n); }); });
+    promo.addEventListener('close', function () { clearInterval(slideTimer); });
+    var playSlides = function () {
+      if (stopBtns.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var left = stopBtns.length * 2;
+      slideTimer = setInterval(function () { showSlide((slideAt + 1) % slides.length); if (--left <= 0) clearInterval(slideTimer); }, 3000);
+    };
     if ((!until || todayStr <= until) && !seen && !onOfferPage) {
       setTimeout(function () {
         if (doc.classList.contains('menu-open') || document.querySelector('dialog[open]')) return;
+        $$('img', promo).forEach(function (i) { i.loading = 'eager'; });
         promo.showModal();
+        playSlides();
         try { sessionStorage.setItem(seenKey, '1'); } catch (e) { /* ignore */ }
       }, 1500);
     }

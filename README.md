@@ -305,8 +305,8 @@ A popup promotes one trip at its sale price. It appears about 1.5 seconds after 
 
 - **Turn it on or off, pick the trip and set the last day:** Admin → Site settings → **Offer popup** (stored as `promo` in `data/site.json`).
 - **Price shown:** the trip's own price and sale price. Change them in the package editor.
-- **Popup text** (badge, heading, button labels) in each language: `promo` in `data/i18n/mr.json`, `hi.json` and `en.json`.
-- **Picture:** `promo.image` in `site.json` (currently the Diwali Girnar artwork).
+- **Popup text** (headline, stop captions, button labels) in each language: `promo` in `data/i18n/mr.json`, `hi.json` and `en.json`.
+- **Pictures:** `promo.stops` in `site.json` pairs each stop (English city name) with a picture. A trip without matching stops shows its cover picture.
 
 ## Phone and WhatsApp numbers
 
