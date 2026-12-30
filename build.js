@@ -927,6 +927,34 @@ function build() {
       addPage(ppath, { lastmod: today, priority: pg.legal ? '0.3' : '0.6' });
     }
 
+    /* ----- Refer & Earn: text in data/i18n → refer; form posts to the Google Sheet in site.referral.endpoint ----- */
+    {
+      const r = d.refer, ppath = '/refer-and-earn/', url = lp + ppath;
+      const endpoint = String((site.referral || {}).endpoint || '');
+      if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) fail('site.json → referral.endpoint must be the Google web app address ending in /exec.');
+      const plus = '<span class="plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>';
+      const icons = ['check', 'users', 'star'];
+      const body = render(tpl(path.join(TPL, 'refer.html')), Object.assign({}, listingBase, {
+        endpoint,
+        formNote: endpoint ? r.formNote : r.formNoteWa,
+        stepsHtml: r.steps.map(([h, p], i) => `<li data-reveal style="--i:${i}"><div class="why__item"><span class="why__no" aria-hidden="true">${i + 1}</span><span class="why__icon"><svg class="icon"><use href="#i-${icons[i]}"/></svg></span><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join(''),
+        rewardsHtml: r.rewards.map(([h, big, p], i) => `<li class="reward" data-reveal style="--i:${i}"><h3>${esc(h)}</h3><strong class="reward__big">${esc(big)}</strong><p>${p}</p></li>`).join(''),
+        faqHtml: r.faqs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}${plus}</summary><div><p>${esc(a)}</p></div></details>`).join(''),
+        termsHtml: r.terms.map(([h, p]) => `<li><strong>${esc(h)}:</strong> ${p}</li>`).join('')
+      }), 'refer');
+      writePage(url, layout({
+        path: ppath,
+        title: `${r.title} | ${site.name}`,
+        description: r.description,
+        canonical: abs(url),
+        bodyClass: 'has-hero',
+        navActive: url,
+        jsonld: [crumbsLd([[t('nav.home'), home], [r.name, url]])].join('\n  '),
+        content: body
+      }));
+      addPage(ppath, { lastmod: today, priority: '0.6' });
+    }
+
     /* ----- 404 (Cloudflare Pages serves the nearest 404.html, so each language gets one) ----- */
     writePage(`${lp}/404.html`, layout({
       path: '/',

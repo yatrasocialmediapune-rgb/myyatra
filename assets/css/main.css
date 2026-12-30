@@ -1261,3 +1261,39 @@ html:not(.menu-open) .hero-light .site-header:not(.is-scrolled) .logo__img--ligh
 :root:lang(mr) { font-size: 106.25%; }
 :lang(mr) .search__field > span, :lang(mr) .field > span, :lang(mr) .price__label, :lang(mr) .pass__price-label,
 :lang(mr) .pass__city span, :lang(mr) .pass__fields span, :lang(mr) .badge, :lang(mr) .stamp { font-size: .82rem; text-transform: none; }
+
+/* ---------- Refer & Earn ---------- */
+.refer-hero__sub { display: block; margin-top: .35em; font-size: .5em; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
+.refer-hero__cta { margin-top: 26px; }
+.refer-hero .container { position: relative; z-index: 2; }
+.refer-hero { padding-bottom: clamp(9rem, 7rem + 8vw, 14rem); }
+.refer-grid { display: grid; gap: 18px; list-style: none; padding: 0; margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+@media (min-width: 47.5em) { .refer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+.refer-how { padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem); }
+.reward { position: relative; padding: 24px 22px 26px; border-radius: var(--r); background: var(--white); color: var(--navy); }
+.reward::before, .reward::after { content: ""; position: absolute; top: 112px; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); } /* ticket notches */
+.reward::before { left: -10px; } .reward::after { right: -10px; }
+.reward h3 { font-size: 1.05rem; color: var(--navy); }
+.reward__big { display: block; margin: 10px 0 20px; padding-bottom: 20px; border-bottom: 2px dashed var(--navy-200); font-family: var(--font-display); font-size: clamp(1.7rem, 1.4rem + 1.1vw, 2.3rem); line-height: 1.2; font-weight: 700; white-space: nowrap; }
+.reward p { color: var(--ink-soft); }
+.reward p strong { color: var(--navy); }
+#join, #refer-terms { scroll-margin-top: calc(var(--header-h) + 12px); }
+.refer-join { display: grid; gap: 32px; }
+.refer-join .lede { margin-top: 14px; }
+@media (min-width: 67.5em) { .refer-join { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 64px; align-items: start; } }
+.refer-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.refer-msg { padding: 12px 14px; border-radius: var(--r-sm); background: var(--orange-100); color: var(--navy); font-weight: 600; font-size: var(--fs-sm); }
+.input[aria-invalid="true"] { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-200); }
+.refer-consent { font-size: var(--fs-sm); color: var(--ink-soft); }
+.refer-consent a { color: var(--navy); font-weight: 700; }
+.enquiry[hidden], .refer-done[hidden], .refer-msg[hidden], .btn[hidden] { display: none; }
+.refer-done { display: grid; gap: 14px; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--r-lg); background: var(--navy); color: var(--white); text-align: center; justify-items: center; outline: none; }
+.refer-done .eyebrow { color: var(--white); }
+.refer-done__code { padding: 12px 26px; border: 2px dashed var(--orange); border-radius: var(--r); font-size: clamp(2rem, 1.6rem + 2vw, 3rem); line-height: 1.2; font-weight: 800; white-space: nowrap; user-select: all; }
+.refer-done__actions { display: grid; gap: 10px; width: 100%; max-width: 360px; }
+.refer-info { padding-top: 0; }
+.refer-info .faq { margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.refer-terms { padding-left: 1.3em; display: grid; gap: 10px; }
+.refer-terms strong { color: var(--navy); }
+.planner__ref, .planner__total { grid-column: 1 / -1; }
+@media (min-width: 47.5em) and (max-width: 67.49em) { .reward { padding-inline: 18px; } .reward__big { font-size: 1.45rem; } }

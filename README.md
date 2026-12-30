@@ -354,3 +354,7 @@ It also reads image dimensions (WebP, JPEG, PNG, SVG) to set `width`/`height`, b
 | Saved, but the site didn't change | Wait 1–2 minutes and check **Workers & Pages → your project → Deployments**. Hard-refresh the page (Ctrl+Shift+R) |
 | A package isn't on the site | Check that **Published** is on |
 | Photos look like JPEG, not WebP | Some browsers (older Safari) can't create WebP, so the admin falls back to JPEG automatically. Both work |
+
+## Refer & Earn
+
+The page text is in `data/i18n/*.json` under `refer`. Registrations go to a Google Sheet through `google-sheet/Code.gs`; follow `google-sheet/SETUP.md` once, then put the web app address in `data/site.json` → `referral.endpoint`. While that is empty, the form opens WhatsApp with the details instead.

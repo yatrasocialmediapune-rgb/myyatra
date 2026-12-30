@@ -19,6 +19,7 @@
       <label class="field field--full"><span>Travel month</span><input class="input" name="month" placeholder="e.g. December"></label>
       <label class="field"><span>Male travellers</span><input class="input" name="male" type="number" inputmode="numeric" min="0" max="99" value="1"></label>
       <label class="field"><span>Female travellers</span><input class="input" name="female" type="number" inputmode="numeric" min="0" max="99" value="1"></label>
+      <label class="field field--full"><span>{{t.refer.bookLabel}}</span><input class="input" name="referral" data-ref-fill maxlength="40" autocomplete="off" placeholder="{{t.refer.bookPh}}"></label>
       <label class="field field--full"><span>Anything else?</span><textarea class="input" name="notes" placeholder="Budget, hotel preference, special occasions…"></textarea></label>
     </div>
     <datalist id="destinations">{{{destinationOptions}}}</datalist>

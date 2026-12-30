@@ -244,6 +244,16 @@
     });
   }
 
+  /* ---------- Referral code: a friend's link (?ref=MY-1234) fills the booking forms for 60 days ---------- */
+  var REF_KEY = 'my-ref', refCode = '';
+  try {
+    var refParam = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
+    if (/^MY-\d{4,5}$/.test(refParam)) localStorage.setItem(REF_KEY, JSON.stringify({ c: refParam, t: Date.now() }));
+    var refSaved = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
+    if (refSaved && Date.now() - refSaved.t < 60 * 864e5) refCode = String(refSaved.c);
+  } catch (e) { /* storage blocked: the visitor can still type the code */ }
+  $$('[data-wa-ref], [data-ref-fill]').forEach(function (el) { if (refCode && !el.value) el.value = refCode; });
+
   /* ---------- "Plan this trip on WhatsApp" planner ---------- */
   var planner = $('[data-wa-planner]');
   if (planner) {
@@ -252,6 +262,7 @@
     // Separate male / female counts; the WhatsApp message includes both and the total.
     var counts = { male: $('[data-wa-count="male"]', planner), female: $('[data-wa-count="female"]', planner) };
     var totalEl = $('[data-wa-total]', planner);
+    var refInput = $('[data-wa-ref]', planner);
     var MAX = 50;
     var val = function (k) { return Math.max(0, Math.min(MAX, parseInt(counts[k].value, 10) || 0)); };
 
@@ -276,12 +287,13 @@
         '',
         '*' + planner.getAttribute('data-wa-title') + '* (' + planner.getAttribute('data-wa-duration') + ')',
         tx('month', 'Travel month: {m}', { m: month }),
-        tx('travellers', 'Travellers: {n}', { n: who }),
+        tx('travellers', 'Travellers: {n}', { n: who })
+      ].concat(refInput && refInput.value.trim() ? [tx('referral', 'Referral: {v}', { v: refInput.value.trim() })] : [], [
         '',
         planner.getAttribute('data-wa-url'),
         '',
         tx('closing', 'Please share availability and the best price.')
-      ].join('\n');
+      ]).join('\n');
     };
     var sync = function () {
       var total = val('male') + val('female');
@@ -310,6 +322,7 @@
       });
     });
     monthSel.addEventListener('change', sync);
+    if (refInput) refInput.addEventListener('input', sync);
     sync();
   }
 
@@ -353,10 +366,68 @@
       if (v('month')) lines.push(tx('month', 'Travel month: {m}', { m: v('month') }));
       var mm = parseInt(v('male'), 10) || 0, ff = parseInt(v('female'), 10) || 0;
       if (mm + ff > 0) lines.push(tx('travellers', 'Travellers: {n}', { n: tx('mf', '{people} (Male {m}, Female {f})', { people: mm + ff, m: mm, f: ff }) }));
+      if (v('referral')) lines.push(tx('referral', 'Referral: {v}', { v: v('referral') }));
       if (v('notes')) lines.push('', v('notes'));
       window.open('https://wa.me/' + form.getAttribute('data-wa-number') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
   });
+
+  /* ---------- Refer & Earn: register, then show the code. Without a Google Sheet address the details go by WhatsApp. ---------- */
+  var rf = $('[data-refer-form]');
+  if (rf) {
+    var msg = $('[data-refer-msg]', rf), fallback = $('[data-refer-fallback]', rf), sendBtn = $('[type="submit"]', rf), done = $('[data-refer-done]');
+    var endpoint = rf.getAttribute('data-endpoint'), sendLabel = sendBtn.textContent;
+    var field = function (n) { return rf.elements[n].value.trim(); };
+    var mobile = function () { return field('phone').replace(/[०-९]/g, function (c) { return c.charCodeAt(0) - 0x966; }).replace(/\D/g, '').replace(/^(?:0|91)(?=\d{10}$)/, ''); };
+    var say = function (text) { msg.textContent = text; msg.hidden = !text; };
+    var bad = function (n, text) { rf.elements[n].setAttribute('aria-invalid', 'true'); say(text); rf.elements[n].focus(); return false; };
+    var valid = function () {
+      ['name', 'phone', 'city'].forEach(function (n) { rf.elements[n].removeAttribute('aria-invalid'); });
+      say(''); fallback.hidden = true;
+      if (field('name').length < 2) return bad('name', tx('refRequired', 'Please fill in this field.'));
+      if (!/^[6-9]\d{9}$/.test(mobile())) return bad('phone', tx('refPhoneBad', 'Please enter a valid 10-digit WhatsApp number.'));
+      if (field('city').length < 2) return bad('city', tx('refRequired', 'Please fill in this field.'));
+      return true;
+    };
+    var waHref = function () {
+      var lines = [tx('refWa', 'Hi! I want to join the Refer & Earn program.'), '', tx('name', 'Name: {v}', { v: field('name') }),
+        tx('refPhone', 'WhatsApp: {v}', { v: mobile() }), tx('refCity', 'City: {v}', { v: field('city') })];
+      if (field('group')) lines.push(tx('refGroup', 'Instagram / group: {v}', { v: field('group') }));
+      return 'https://wa.me/' + rf.getAttribute('data-wa-number') + '?text=' + encodeURIComponent(lines.join('\n'));
+    };
+    var showCode = function (code) {
+      var vars = { code: code, url: location.origin + rf.getAttribute('data-home') + '?ref=' + encodeURIComponent(code) };
+      $('[data-refer-code]', done).textContent = code;
+      $('[data-refer-share]', done).href = 'https://wa.me/?text=' + encodeURIComponent(tx('refShare', '{code} {url}', vars));
+      $('[data-refer-save]', done).href = 'https://wa.me/91' + mobile() + '?text=' + encodeURIComponent(tx('refSave', '{code} {url}', vars));
+      rf.hidden = true; done.hidden = false; done.focus();
+    };
+    rf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sendBtn.disabled || !valid()) return;
+      if (!endpoint) { window.open(waHref(), '_blank', 'noopener'); say(tx('refSent', 'Send the message on WhatsApp and we will reply with your code.')); return; }
+      sendBtn.disabled = true; sendBtn.textContent = tx('refWait', 'Creating your code…');
+      var stop = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (stop) stop.abort(); }, 30000);
+      // Plain-text body: Google's web app doesn't answer the browser's extra check that JSON would need.
+      fetch(endpoint, { method: 'POST', signal: stop ? stop.signal : undefined, body: JSON.stringify({
+        name: field('name'), phone: mobile(), city: field('city'), group: field('group'), lang: rf.getAttribute('data-lang'), website: field('website') }) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { if (!r.ok || !/^MY-\d{4,5}$/.test(r.code)) throw new Error(r.error || 'failed'); showCode(r.code); })
+        .catch(function () {
+          say(tx('refFail', "We couldn't create your code just now. Please try again."));
+          fallback.href = waHref(); $('span', fallback).textContent = tx('refFailBtn', 'Send on WhatsApp'); fallback.hidden = false;
+        })
+        .then(function () { clearTimeout(timer); sendBtn.disabled = false; sendBtn.textContent = sendLabel; });
+    });
+    var copyBtn = $('[data-refer-copy]', done), copyLabel = copyBtn.textContent;
+    copyBtn.addEventListener('click', function () {
+      var ok = function () { copyBtn.textContent = tx('refCopied', 'Copied!'); setTimeout(function () { copyBtn.textContent = copyLabel; }, 2000); };
+      var byHand = function () { getSelection().selectAllChildren($('[data-refer-code]', done)); }; // no clipboard access: select it instead
+      if (navigator.clipboard) navigator.clipboard.writeText($('[data-refer-code]', done).textContent).then(ok, byHand); else byHand();
+    });
+    $$('a[href="#refer-terms"]').forEach(function (a) { a.addEventListener('click', function () { $('#refer-terms').open = true; }); });
+  }
 
   /* ---------- Mobile sticky bottom bar: appears once the hero is passed ---------- */
   var bar = $('.bottombar');

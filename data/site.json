@@ -211,5 +211,8 @@
       "Somnath",
       "Dwarka"
     ]
+  },
+  "referral": {
+    "endpoint": "https://script.google.com/macros/s/AKfycbzSV0O3iGTeuTFubeLxRw435LawCq7rCyev_ofvKra94ymYBbJ-dIfXCc2PW5o6LZtH/exec"
   }
 }

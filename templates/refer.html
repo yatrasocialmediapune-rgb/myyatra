@@ -1,0 +1,69 @@
+<section class="page-hero refer-hero">
+  {{svg rangoli}}
+  <div class="container">
+    <div class="page-hero__content">
+      <nav class="breadcrumbs" aria-label="{{t.a11y.breadcrumb}}"><ol><li><a href="{{home}}">{{t.nav.home}}</a></li><li><span aria-current="page">{{t.refer.name}}</span></li></ol></nav>
+      <h1>{{{t.refer.h1}}} <span class="refer-hero__sub">{{t.refer.h1b}}</span></h1>
+      <p class="lede">{{t.refer.lede}}</p>
+      <p class="refer-hero__cta"><a class="btn btn--primary btn--lg" href="#join">{{t.refer.cta}} <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+  {{svg hero-silhouettes}}
+</section>
+
+<section class="section refer-how" aria-labelledby="how-title">
+  <div class="container">
+    <h2 class="h2" id="how-title">{{{t.refer.howTitle}}}</h2>
+    <ol class="refer-grid" role="list">{{{stepsHtml}}}</ol>
+  </div>
+</section>
+
+<section class="section section--navy on-navy" aria-labelledby="rewards-title">
+  <div class="container">
+    <h2 class="h2" id="rewards-title">{{{t.refer.rewardsTitle}}}</h2>
+    <ul class="refer-grid" role="list">{{{rewardsHtml}}}</ul>
+  </div>
+</section>
+
+<section class="section" id="join" aria-labelledby="join-title">
+  <div class="container refer-join">
+    <div>
+      <h2 class="h2" id="join-title">{{{t.refer.formTitle}}}</h2>
+      <p class="lede">{{formNote}}</p>
+    </div>
+    <div>
+      <form class="enquiry" data-refer-form data-endpoint="{{endpoint}}" data-wa-number="{{site.whatsapp}}" data-lang="{{L.code}}" data-home="{{home}}" novalidate>
+        <div class="enquiry__grid">
+          <label class="field field--full"><span>{{t.refer.fName}} *</span><input class="input" name="name" autocomplete="name" maxlength="80" required></label>
+          <label class="field"><span>{{t.refer.fPhone}} *</span><input class="input" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required></label>
+          <label class="field"><span>{{t.refer.fCity}} *</span><input class="input" name="city" autocomplete="address-level2" maxlength="60" required></label>
+          <label class="field field--full"><span>{{t.refer.fGroup}} {{t.refer.optional}}</span><input class="input" name="group" maxlength="100"></label>
+          <div class="refer-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <p class="refer-msg" data-refer-msg role="alert" hidden></p>
+        <a class="btn btn--outline btn--block" data-refer-fallback target="_blank" rel="noopener" hidden><svg class="icon"><use href="#i-whatsapp"/></svg> <span></span></a>
+        <button class="btn btn--primary btn--lg btn--block" type="submit">{{t.refer.submit}}</button>
+        <p class="refer-consent">{{{t.refer.consent}}}</p>
+      </form>
+      <div class="refer-done" data-refer-done tabindex="-1" hidden>
+        <p class="eyebrow">{{t.refer.doneTitle}}</p>
+        <strong class="refer-done__code" data-refer-code></strong>
+        <p>{{t.refer.doneNote}}</p>
+        <div class="refer-done__actions">
+          <a class="btn btn--primary btn--block" data-refer-share target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg> {{t.refer.share}}</a>
+          <button class="btn btn--light btn--block" type="button" data-refer-copy>{{t.refer.copy}}</button>
+          <a class="btn btn--light btn--block" data-refer-save target="_blank" rel="noopener">{{t.refer.save}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section refer-info" aria-labelledby="refer-faq-title">
+  <div class="container">
+    <h2 class="h2" id="refer-faq-title">{{{t.refer.faqTitle}}}</h2>
+    <div class="faq">{{{faqHtml}}}
+      <details id="refer-terms"><summary>{{t.refer.termsTitle}}<span class="plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div><ol class="refer-terms">{{{termsHtml}}}</ol></div></details>
+    </div>
+  </div>
+</section>

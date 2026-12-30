@@ -19,6 +19,7 @@
       <label class="field field--full"><span>यात्रा का महीना</span><input class="input" name="month" placeholder="जैसे दिसंबर"></label>
       <label class="field"><span>पुरुष यात्री</span><input class="input" name="male" type="number" inputmode="numeric" min="0" max="99" value="1"></label>
       <label class="field"><span>महिला यात्री</span><input class="input" name="female" type="number" inputmode="numeric" min="0" max="99" value="1"></label>
+      <label class="field field--full"><span>{{t.refer.bookLabel}}</span><input class="input" name="referral" data-ref-fill maxlength="40" autocomplete="off" placeholder="{{t.refer.bookPh}}"></label>
       <label class="field field--full"><span>और कुछ?</span><textarea class="input" name="notes" placeholder="बजट, होटल की पसंद, कोई ख़ास मौक़ा…"></textarea></label>
     </div>
     <datalist id="destinations">{{{destinationOptions}}}</datalist>

@@ -408,7 +408,21 @@
     "destination": "Destination: {v}",
     "removeFilter": "Remove filter {x}",
     "mf": "{people} (Male {m}, Female {f})",
-    "total": "Total: {n} travellers"
+    "total": "Total: {n} travellers",
+    "referral": "Referral: {v}",
+    "refWa": "Hi {brand}! I want to join the Refer & Earn program. Please send me my referral code.",
+    "refPhone": "WhatsApp: {v}",
+    "refCity": "City: {v}",
+    "refGroup": "Instagram / group: {v}",
+    "refPhoneBad": "Please enter a valid 10-digit WhatsApp number.",
+    "refRequired": "Please fill in this field.",
+    "refWait": "Creating your code…",
+    "refFail": "We couldn't create your code just now. Please try again, or send us your details on WhatsApp.",
+    "refFailBtn": "Send on WhatsApp",
+    "refCopied": "Copied!",
+    "refSent": "WhatsApp should now be open. Send the message there and we will reply with your code.",
+    "refShare": "Hi! Have a look at {brand}'s tours. Share my referral code *{code}* when you book:\n{url}",
+    "refSave": "My {brand} referral code: *{code}*\nShare this link with friends: {url}"
   },
   "promo": {
     "eyebrow": "Diwali special offer",
@@ -422,5 +436,116 @@
     "wa": "Hi {brand}! I would like to book the Diwali offer: {title}.",
     "passTitle": "Diwali Yatra Pass",
     "priceLabel": "Diwali price · per person"
+  },
+  "refer": {
+    "nav": "Refer & Earn",
+    "name": "Refer & Earn",
+    "title": "Refer & Earn Program",
+    "description": "Refer friends and groups to {brand} tours and earn ₹500 cash, ₹1,000 off your next trip, or a free seat for groups of 10 or more.",
+    "eyebrow": "Refer & Earn",
+    "h1": "Travel More, <span class=\"accent\">Earn More!</span>",
+    "h1b": "Join Our Refer & Earn Program",
+    "lede": "Loved traveling with us? Share your experience with friends, family, and groups—and earn exciting cash rewards or free seats on every confirmed booking!",
+    "cta": "Join Now",
+    "howTitle": "How It <span class=\"accent\">Works</span>",
+    "steps": [
+      [
+        "Register",
+        "Fill out the quick form below to get your unique Referral Code."
+      ],
+      [
+        "Share",
+        "Recommend our upcoming tours to your friends, relatives, office colleagues, or society groups."
+      ],
+      [
+        "Earn",
+        "Get direct UPI/Bank cash rewards or travel discounts for every confirmed booking made using your code."
+      ]
+    ],
+    "rewardsTitle": "Rewards &amp; <span class=\"accent\">Commission</span>",
+    "rewards": [
+      [
+        "Direct Cash Reward",
+        "₹500",
+        "Earn <strong>₹500</strong> directly to your UPI/Bank account on every confirmed booking."
+      ],
+      [
+        "Travel Discount",
+        "₹1,000 OFF",
+        "Prefer to travel? Get <strong>₹1,000 OFF</strong> on your next trip with us (instead of cash)."
+      ],
+      [
+        "Group Leader Offer",
+        "1 Seat FREE",
+        "Bring a group of <strong>10 or more travelers</strong> and get <strong>1 Seat 100% FREE!</strong>"
+      ]
+    ],
+    "formTitle": "Become a <span class=\"accent\">Referral Partner</span> Today",
+    "formNote": "Takes less than a minute. Already registered? Enter the same WhatsApp number to see your code again.",
+    "formNoteWa": "Takes less than a minute. WhatsApp opens with your details; send the message and we will reply with your code.",
+    "fName": "Full Name",
+    "fPhone": "WhatsApp Number",
+    "fCity": "City",
+    "fGroup": "Instagram / Community / Group Name",
+    "optional": "(Optional)",
+    "submit": "Get My Referral Code",
+    "consent": "By joining you confirm that you are 18 or older and accept the <a href=\"#refer-terms\">terms and conditions</a>. We save these details only to run this program.",
+    "doneTitle": "Your referral code",
+    "doneNote": "Please save this code. Your friends must share it at the time of booking.",
+    "copy": "Copy code",
+    "share": "Share with friends",
+    "save": "Save to my WhatsApp",
+    "faqTitle": "Frequently Asked <span class=\"accent\">Questions</span>",
+    "faqs": [
+      [
+        "Who can join this program?",
+        "Anyone above 18 years of age—whether you are our past traveler or just love recommending great trips to your network."
+      ],
+      [
+        "When will I receive my commission?",
+        "Payouts are transferred directly to your UPI or Bank Account within 3 to 7 working days after the referred tour is successfully completed."
+      ],
+      [
+        "Is there any limit on how much I can earn?",
+        "No! You can refer as many people or groups as you want. More bookings mean more rewards."
+      ],
+      [
+        "How will you know the booking came through me?",
+        "The new traveler simply needs to mention your Name or unique Referral Code at the time of booking."
+      ]
+    ],
+    "termsTitle": "Terms & Conditions",
+    "terms": [
+      [
+        "Valid Booking",
+        "Referral rewards apply only after the referred customer completes 100% of the tour payment and the tour commences."
+      ],
+      [
+        "Cancellation Policy",
+        "If a referred booking is canceled for any reason, no commission or discount will be applicable."
+      ],
+      [
+        "Reference at Booking",
+        "The new traveler must share the referrer's name or referral code <em>at the time of booking</em>. Claims made after booking confirmation will not be accepted."
+      ],
+      [
+        "No Self-Referral",
+        "Cash commission is not applicable on self-bookings (however, the 10+ Group Leader Free Seat offer can be availed)."
+      ],
+      [
+        "Payout Timeline",
+        "All eligible cash rewards will be processed via UPI/Bank Transfer within 3–7 working days post-tour completion."
+      ],
+      [
+        "Eligibility",
+        "Participants must be 18 years or older."
+      ],
+      [
+        "Program Rights",
+        "Management reserves the right to modify commission rates, offers, or terms, or discontinue the program at any time without prior notice."
+      ]
+    ],
+    "bookLabel": "Referral code or name (optional)",
+    "bookPh": "e.g. MY-1234"
   }
 }
