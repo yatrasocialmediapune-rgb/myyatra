@@ -927,6 +927,8 @@ function build() {
       const ctx = Object.assign({}, listingBase, {
         faqHtml,
         aboutImage: img('images/insta-intro.webp', t('pages.aboutImageAlt'), { sizes: '(min-width: 1080px) 460px, 90vw' }),
+        founderVishwajeet: img('images/founder-vishwajeet-satpute.webp', t('pages.founderVishwajeet'), { sizes: '(min-width: 1080px) 260px, 45vw' }),
+        founderSandesh: img('images/founder-sandesh-badave.webp', t('pages.founderSandesh'), { sizes: '(min-width: 1080px) 260px, 45vw' }),
         updatedDate: new Date(pg.updated || site.policiesUpdated || '2026-10-15').toLocaleDateString(bodyLang.locale, { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' })
       });
       const body = render(tpl(path.join(TPL, 'page.html')), Object.assign({}, ctx, {

@@ -336,7 +336,9 @@
       "description": "{brand} टूर पॅकेजेससाठी रद्द करणे व परतावा धोरण."
     },
     "legalNotice": "हे धोरण सध्या इंग्रजीत उपलब्ध आहे. कोणताही प्रश्न असल्यास आम्हाला WhatsApp करा.",
-    "aboutImageAlt": "किल्ले, मंदिरे आणि {brand} बस असलेले पोस्टर"
+    "aboutImageAlt": "किल्ले, मंदिरे आणि {brand} बस असलेले पोस्टर",
+    "founderVishwajeet": "विश्वजीत सातपुते",
+    "founderSandesh": "संदेश बडवे"
   },
   "e404": {
     "metaTitle": "पान सापडले नाही | {brand}",

@@ -336,7 +336,9 @@
       "description": "Cancellation and refund policy for {brand} tour packages."
     },
     "legalNotice": "",
-    "aboutImageAlt": "Illustrated poster of forts, temples and a {brand} bus"
+    "aboutImageAlt": "Illustrated poster of forts, temples and a {brand} bus",
+    "founderVishwajeet": "Vishwajeet Satpute",
+    "founderSandesh": "Sandesh Badave"
   },
   "e404": {
     "metaTitle": "Page not found | {brand}",

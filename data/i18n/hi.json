@@ -336,7 +336,9 @@
       "description": "{brand} टूर पैकेज के लिए रद्दीकरण और रिफ़ंड नीति।"
     },
     "legalNotice": "यह नीति अभी अंग्रेज़ी में उपलब्ध है। कोई सवाल हो तो हमें WhatsApp करें।",
-    "aboutImageAlt": "किलों, मंदिरों और {brand} बस वाला पोस्टर"
+    "aboutImageAlt": "किलों, मंदिरों और {brand} बस वाला पोस्टर",
+    "founderVishwajeet": "विश्वजीत सातपुते",
+    "founderSandesh": "संदेश बडवे"
   },
   "e404": {
     "metaTitle": "पेज नहीं मिला | {brand}",
