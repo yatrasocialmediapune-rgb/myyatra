@@ -234,6 +234,7 @@ const LANGS = [
 ];
 const FONTS_LATIN = 'family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800';
 const FONTS_DEVANAGARI = '&family=Mukta:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500..700';
+const FONTS_MARATHI = 'family=Kalam:wght@400;700'; // whole Marathi page, Latin letters and digits included
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const isPlural = (v) => isObj(v) && 'other' in v;
@@ -418,7 +419,7 @@ function build() {
       site, siteL, t: d, L, lp, home,
       year: new Date().getFullYear(),
       assetVersion,
-      fontUrl: `https://fonts.googleapis.com/css2?${FONTS_LATIN}${L.code === 'en' ? '' : FONTS_DEVANAGARI}&display=swap`,
+      fontUrl: `https://fonts.googleapis.com/css2?${L.code === 'mr' ? FONTS_MARATHI : FONTS_LATIN + (L.code === 'hi' ? FONTS_DEVANAGARI : '')}&display=swap`,
       phoneHref: String(site.phone).replace(/[^\d+]/g, ''),
       // "917798302630" → "+91 77983 02630"
       waDisplay: String(site.whatsapp).replace(/^(\d{2})(\d{5})(\d{5})$/, '+$1 $2 $3'),

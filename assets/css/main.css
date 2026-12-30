@@ -1250,3 +1250,14 @@ html:not(.menu-open) .hero-light .site-header:not(.is-scrolled) .logo__img--ligh
 @keyframes sc-wave { from { transform: skewY(-7deg) scaleX(1); } to { transform: skewY(8deg) scaleX(.86); } }
 @keyframes sc-glow { from { transform: scale(.94); } to { transform: scale(1.12); } }
 @keyframes sc-water { from { transform: translateX(-26px); opacity: .55; } to { transform: translateX(26px); opacity: 1; } }
+
+/* Marathi pages: Kalam (handwritten) throughout. It has two weights, 400 and 700. */
+:root:lang(mr) {
+  --font-display: "Kalam", "Noto Serif Devanagari", "Nirmala UI", cursive;
+  --font-body: "Kalam", "Mukta", "Nirmala UI", system-ui, sans-serif;
+}
+:lang(mr) .hero__title, :lang(mr) .hero__title .accent, :lang(mr) .accent, :lang(mr) .display, :lang(mr) .footer__signoff { font-weight: 700; }
+/* Kalam draws smaller than the other fonts, so Marathi runs a touch larger, small labels most of all. */
+:root:lang(mr) { font-size: 106.25%; }
+:lang(mr) .search__field > span, :lang(mr) .field > span, :lang(mr) .price__label, :lang(mr) .pass__price-label,
+:lang(mr) .pass__city span, :lang(mr) .pass__fields span, :lang(mr) .badge, :lang(mr) .stamp { font-size: .82rem; text-transform: none; }
